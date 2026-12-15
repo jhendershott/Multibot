@@ -5,11 +5,11 @@ WORKDIR /app
 
 # Copy csproj and restore as distinct layers
 COPY *.csproj ./
-RUN dotnet restore
+RUN dotnet restore --disable-parallel
 
 # Copy everything else and build
 COPY . .
-RUN dotnet publish -c Release -o out
+RUN dotnet publish -c Release -o out --no-restore -m:1
 
 # Build runtime image
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
