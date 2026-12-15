@@ -604,49 +604,62 @@ namespace multicorp_bot
             await UpdateJobBoard(ctx.Guild, ctx.Channel, type);
         }
 
+        private static readonly System.Threading.SemaphoreSlim JobBoardLock = new System.Threading.SemaphoreSlim(1, 1);
+
         public async Task UpdateJobBoard(DiscordGuild guild, DiscordChannel channel, string type = null)
         {
-            
+            await JobBoardLock.WaitAsync();
             try
             {
-                var Mychannel = (await guild.GetChannelsAsync()).FirstOrDefault(x => x.Name == "job-board");
-                if (Mychannel == null)
+                var boardChannel = (await guild.GetChannelsAsync()).FirstOrDefault(x => x.Name == "job-board");
+                if (boardChannel == null)
                 {
                     await channel.SendMessageAsync("For a cleaner and more readable experience you must create a channel called 'job-board'");
+                    return;
                 }
-                else
+
+                var controller = new WorkOrderController();
+                var category = type?.Trim().ToLowerInvariant();
+                if (category != null && !controller.Types.Contains(category))
                 {
+                    var resolved = await controller.GetWorkOrderType(channel, category);
+                    if (resolved == null || !controller.Types.Contains(resolved.Name))
+                        return;
+                    category = resolved.Name;
+                }
 
-                    var msgs = await Mychannel.GetMessagesAsync();
+                var categories = category == null ? controller.Types : new List<string> { category };
+                var messages = await boardChannel.GetMessagesAsync(100);
+                foreach (var t in categories)
+                {
+                    var title = $"{t.ToUpperInvariant()} Job Board";
+                    var board = await controller.CreateJobBoard(guild, channel, t);
+                    if (board == null)
+                        continue;
 
-                    if (msgs.Count > 0)
-                    {
-                        foreach (var msg in msgs)
-                        {
-                            await msg.DeleteAsync();
-                        }
-                    }
+                    var existing = messages.Where(m =>
+                        m.Author.Id == guild.CurrentMember.Id &&
+                        m.Embeds.Any(e => string.Equals(e.Title, title, StringComparison.OrdinalIgnoreCase)))
+                        .OrderByDescending(m => m.Id).ToList();
 
-                    if (type == null)
-                    {
-                        foreach(string t in WorkOrderController.Types)
-                        {
-                            await Mychannel.SendMessageAsync(await WorkOrderController.CreateJobBoard(guild, channel, t));
-                        }
-                    }
-                    else if (type != null && WorkOrderController.Types.Contains(type.ToLower()))
-                    {
-                        await Mychannel.SendMessageAsync(await WorkOrderController.CreateJobBoard(guild, channel, type.ToLower()));
-                    }
+                    if (existing.Count == 0)
+                        await boardChannel.SendMessageAsync(board);
                     else
                     {
-                       await channel.SendMessageAsync("Please provide a type of 'Trading', 'Shipping', 'Mining', or 'Military', Salvage, or 'Redacted' ");
+                        await existing[0].ModifyAsync(board);
+                        foreach (var duplicate in existing.Skip(1))
+                            await duplicate.DeleteAsync();
                     }
                 }
-            } catch(Exception e)
+            }
+            catch (Exception e)
             {
                 Console.WriteLine(e);
                 await channel.SendMessageAsync($"Send wnr the following error {e.Message}");
+            }
+            finally
+            {
+                JobBoardLock.Release();
             }
         }
 
