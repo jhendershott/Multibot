@@ -392,7 +392,7 @@ namespace multicorp_bot.Controllers
                 var options = new ChatCompletionOptions
                 {
                     ResponseFormat = ChatResponseFormat.CreateJsonObjectFormat(),
-                    MaxOutputTokenCount = 4000
+                    MaxOutputTokenCount = 10000
                 };
 
                 stage = "OpenAI initialization request";
