@@ -6,6 +6,9 @@ public class GmResponse
     [JsonPropertyName("narrative")]
     public required string Narrative { get; set; }
 
+    [JsonPropertyName("assignment")]
+    public required GmAssignment? Assignment { get; set; }
+
     [JsonPropertyName("publicEvents")]
     public required List<string> PublicEvents { get; set; }
 
