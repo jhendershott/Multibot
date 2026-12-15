@@ -796,8 +796,8 @@ namespace multicorp_bot.Controllers
                 directory = directory.Parent;
             }
 
-            throw new DirectoryNotFoundException(
-                "Could not locate the Multibot project root.");
+            // Published applications do not include the project file.
+            return AppContext.BaseDirectory;
         }
     }
 }
