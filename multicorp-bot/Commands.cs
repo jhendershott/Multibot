@@ -985,7 +985,6 @@ namespace multicorp_bot
 
         [Command("rpinit")]
         [Description("Initializes the private GM campaign state.")]
-        [RequireOwner]
         public async Task InitializeCampaign(CommandContext ctx)
         {
             await RoleplayController.RoleplayInit(ctx);
