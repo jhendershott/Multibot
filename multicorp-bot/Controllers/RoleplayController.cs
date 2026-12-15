@@ -1,5 +1,6 @@
 using DSharpPlus.CommandsNext;
 using DSharpPlus.CommandsNext.Attributes;
+using multicorp_bot.Models;
 using OpenAI.Chat;
 using System;
 using System.Collections.Generic;
@@ -8,6 +9,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Text.Json.Nodes;
 
 namespace multicorp_bot.Controllers
 {
@@ -25,14 +27,27 @@ namespace multicorp_bot.Controllers
                         "OPENAI_API_KEY is not configured.")
             )
         );
-
+        private static readonly string ProjectRoot = GetProjectRoot();
         private static readonly string CampaignPath =
             Path.Combine(
-                AppContext.BaseDirectory,
+                ProjectRoot,
                 "Campaigns",
                 "PriceOfPassage"
             );
+
+        private static readonly string CampaignDataPath =
+             Path.Combine(
+                 ProjectRoot,
+                 "CampaignData",
+                 "PriceOfPassage"
+             );
+
         private static readonly SemaphoreSlim GmLock = new(1, 1);
+        
+        private const int MaxHistoryMessages = 20;
+
+        private static readonly string HistoryPath =
+            Path.Combine(CampaignPath, "conversation.json");
 
         private const string SystemPrompt = @"
             You are a game master for a Star Citizen roleplaying campaign.
@@ -56,19 +71,24 @@ namespace multicorp_bot.Controllers
         private static async Task<List<ChatMessage>> LoadCampaignContext(bool includeGmState = false)
         {
             var instructions = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "instructions.txt"));
+            var responseFormat = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "response-format.txt"));
             var canon = await LoadCompactJson(Path.Combine(CampaignPath, "canon.json"));
             var state = await LoadCompactJson(Path.Combine(CampaignPath, "state.json"));
             var messages = new List<ChatMessage>
             {
                 new SystemChatMessage(instructions),
+                new SystemChatMessage(responseFormat),
                 new SystemChatMessage($"<campaign_canon>{canon}</campaign_canon>")
             };
 
             if (includeGmState)
             {
+                var gmEventsPath = Path.Combine(CampaignPath, "gm-events.json");
                 var gmState = await LoadCompactJson(Path.Combine(CampaignPath, "gm-state.json"));
+                var gmEvents = await LoadCompactJson(gmEventsPath);
                 messages.Add(new SystemChatMessage($"<private_gm_state>{gmState}</private_gm_state>"));
                 messages.Add(new SystemChatMessage("Never disclose undiscovered GM information."));
+                messages.Add(new SystemChatMessage($"<private_gm_events>{gmEvents}</private_gm_events>"));
             }
             
             messages.Add(new SystemChatMessage($"<campaign_state>{state}</campaign_state>"));
@@ -78,28 +98,32 @@ namespace multicorp_bot.Controllers
 
         public async Task Roleplay(CommandContext ctx, string prompt)
         {
-            if (string.IsNullOrWhiteSpace(prompt))
+            if (!await HasPrompt(ctx, prompt))
             {
-                await ctx.RespondAsync(
-                    "Please provide a roleplay action or message");
-
                 return;
             }
 
+
             await GmLock.WaitAsync();
+
             try
             {
-                string gmPath = Path.Combine(CampaignPath, "gm-state.json");
+                string gmPath = Path.Combine(
+                    CampaignPath, "gm-state.json");
+
                 if (!File.Exists(gmPath))
                 {
-                    await ctx.RespondAsync("The campaign has not been initialized");
+                    await ctx.RespondAsync(
+                        "The campaign has not been initialized.");
                     return;
                 }
 
                 using var gmState = JsonDocument.Parse(await File.ReadAllTextAsync(gmPath));
+
                 if (!gmState.RootElement.GetProperty("initialized").GetBoolean())
                 {
-                    await ctx.RespondAsync("The campaign has not been initialized");
+                    await ctx.RespondAsync(
+                        "The campaign has not been initialized.");
                     return;
                 }
 
@@ -107,29 +131,166 @@ namespace multicorp_bot.Controllers
 
                 var messages = await LoadCampaignContext(includeGmState: true);
 
+                // Load structured response instructions
+                string responseFormat = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "response-format.txt"));
+
+                messages.Add(new SystemChatMessage(responseFormat));
+
+                // Load conversation history
+                var history = await LoadConversationHistory();
+
+                AppendConversationHistory(messages, history);
+
+                // Add current player input
+                messages.Add(new UserChatMessage(prompt));
+
+                // Configure JSON response
                 var options = new ChatCompletionOptions
                 {
-                    ResponseFormat = ChatResponseFormat.CreateJsonObjectFormat(),
-                    MaxOutputTokenCount = 500
+                    MaxOutputTokenCount = 3000,
+                    ResponseFormat = ChatResponseFormat.CreateJsonObjectFormat()
                 };
 
-                messages.Add(new UserChatMessage(prompt));
-                
-                ChatCompletion response = await Client.Value.CompleteChatAsync(messages, options);
-                string message = string.Concat(response.Content.Select(x => x.Text));
+                // Execute request
+                ChatCompletion response =
+                    await Client.Value.CompleteChatAsync(messages, options);
+
+                LogUsage(response);
+
+                if (response.FinishReason != ChatFinishReason.Stop)
+                {
+                    await ctx.RespondAsync(
+                        "The GM response did not complete.");
+                    return;
+                }
+
+                string json = string.Concat(response.Content.Select(x => x.Text));
+
+                using var document = JsonDocument.Parse(json);
+
+                foreach (var property in document.RootElement.EnumerateObject())
+                {
+                    Console.WriteLine(
+                        $"[GM JSON] {property.Name}: " +
+                        $"{property.Value.ValueKind}");
+
+                    if (property.Value.ValueKind == JsonValueKind.Array)
+                    {
+                        Console.WriteLine(
+                            $"[GM JSON] Array length: " +
+                            $"{property.Value.GetArrayLength()}");
+                    }
+                }
+
+                var gmResponse = JsonSerializer.Deserialize<GmResponse>(json, 
+                    new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+
+                if(gmResponse == null 
+                    || string.IsNullOrWhiteSpace(gmResponse.Narrative)
+                    || gmResponse.PublicEvents == null
+                    || gmResponse.NewEvidence == null
+                    || gmResponse.PrivateEvents == null)
+                {
+                    await ctx.RespondAsync(
+                        "The GM returned an invalid response.");
+                    return;
+                }
+
+                Console.WriteLine(
+                     $"[GM] Public events: {gmResponse.PublicEvents.Count}");
+
+                Console.WriteLine(
+                    $"[GM] New evidence: {gmResponse.NewEvidence.Count}");
+
+                Console.WriteLine(
+                    $"[GM] Private events: {gmResponse.PrivateEvents.Count}");
+
+                await UpdatePublicState(gmResponse);
+                await UpdatePrivateState(gmResponse);
+                Console.WriteLine("[GM] State updates saved.");
+                Console.WriteLine($"[GM] Campaign path: {CampaignPath}");
+
+                string message = gmResponse.Narrative;
 
                 if (string.IsNullOrWhiteSpace(message))
                 {
-                    await ctx.RespondAsync("The GM has not returned a response");
+                    await ctx.RespondAsync("The GM returned an empty response.");
+                    return;
                 }
 
-                LogUsage(response);
-                await SendResponse(ctx, message);
+                // Store the player action
+                history.Add(new RoleplayMessage
+                {
+                    Role = "user",
+                    Content = prompt,
+                    DiscordUserId = ctx.User.Id
+                });
 
-            } catch(Exception ex)
+                // Store the GM response
+                history.Add(new RoleplayMessage
+                {
+                    Role = "assistant",
+                    Content = message
+                });
+
+                await SaveConversationHistory(history);
+
+                // Publish the response
+                await SendResponse(ctx, message);
+            }
+            catch (Exception ex)
             {
-                Console.WriteLine($"[Roleplay] Request failed: {ex.GetType().Name}");
-                await ctx.RespondAsync("An error has occured reaching the GM");
+                Console.WriteLine(
+                    $"[Roleplay] Request failed: {ex.GetType().Name}");
+
+                await ctx.RespondAsync(
+                    "The GM encountered an error.");
+            }
+            finally
+            {
+                GmLock.Release();
+            }
+        }
+
+        public async Task Ooc(CommandContext ctx, string prompt)
+        {
+            if (!await HasPrompt(ctx, prompt))
+            {
+                return;
+            }
+
+            await GmLock.WaitAsync();
+            try
+            {
+                await ctx.Channel.TriggerTypingAsync();
+                var messages = await LoadCampaignContext(includeGmState: false);
+                messages.Add(new SystemChatMessage(
+                    "Answer out of character using only known " +
+                    "campaign information. Do not advance the " +
+                    "story or invent information. Be concise."));
+
+                var options = new ChatCompletionOptions
+                {
+                    MaxOutputTokenCount = 500
+                };
+                messages.Add(new UserChatMessage($"[OOC] {prompt}"));
+                ChatCompletion response = await Client.Value.CompleteChatAsync(messages, options);
+                string responseText = string.Concat(response.Content.Select(x => x.Text));
+                if (string.IsNullOrWhiteSpace(responseText))
+                {
+                    await ctx.RespondAsync("The GM has not returned a response");
+                    return;
+                }
+                LogUsage(response);
+                await SendResponse(ctx, responseText);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[Roleplay] OOC request failed: {ex.GetType().Name}");
+                await ctx.RespondAsync("An error has occurred reaching the GM.");
             }
             finally
             {
@@ -271,8 +432,7 @@ namespace multicorp_bot.Controllers
 
                 if (string.IsNullOrWhiteSpace(message))
                 {
-                    await ctx.RespondAsync(
-                        "OpenAI returned an empty response.");
+                    await ctx.RespondAsync("OpenAI returned an empty response.");
                     return;
                 }
 
@@ -288,6 +448,66 @@ namespace multicorp_bot.Controllers
                 await ctx.RespondAsync(
                     "An error occurred while communicating with OpenAI.");
             }
+        }
+
+        private static async Task<List<RoleplayMessage>>LoadConversationHistory()
+        {
+            if (!File.Exists(HistoryPath))
+            {
+                return new List<RoleplayMessage>();
+            }
+
+            string json = await LoadCompactJson(HistoryPath);
+
+            return JsonSerializer.Deserialize<List<RoleplayMessage>>(json)
+                ?? new List<RoleplayMessage>();
+        }
+
+        private static async Task SaveConversationHistory(List<RoleplayMessage> history)
+        {
+            string json = JsonSerializer.Serialize(
+                history,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
+
+            string tempPath = HistoryPath + ".tmp";
+
+            await File.WriteAllTextAsync(tempPath, json);
+
+            File.Move(tempPath, HistoryPath, overwrite: true);
+        }
+
+        private static void AppendConversationHistory(List<ChatMessage> messages, List<RoleplayMessage> history)
+        {
+            foreach (var entry in history.TakeLast(MaxHistoryMessages))
+            {
+                switch (entry.Role)
+                {
+                    case "user":
+                        messages.Add(
+                            new UserChatMessage(entry.Content));
+                        break;
+
+                    case "assistant":
+                        messages.Add(
+                            new AssistantChatMessage(entry.Content));
+                        break;
+                }
+            }
+        }
+
+        private async Task<bool> HasPrompt(CommandContext ctx, string prompt)
+        {
+            if (string.IsNullOrWhiteSpace(prompt))
+            {
+                await ctx.RespondAsync(
+                    "Please provide a roleplay action or message");
+
+                return false;
+            }
+            return true;
         }
 
         private static void LogUsage(ChatCompletion response)
@@ -312,25 +532,19 @@ namespace multicorp_bot.Controllers
                     $"[Roleplay] Cached input tokens: " +
                     $"{response.Usage.InputTokenDetails?.CachedTokenCount ?? 0}");
             }
-
-
         }
 
-        private static async Task SendResponse(
-            CommandContext ctx,
-            string message)
+        private static async Task SendResponse(CommandContext ctx, string message)
         {
             const int maxLength = 1900;
 
             while (message.Length > maxLength)
             {
-                int splitIndex = message.LastIndexOf(
-                    '\n', maxLength);
+                int splitIndex = message.LastIndexOf('\n', maxLength);
 
                 if (splitIndex <= 0)
                 {
-                    splitIndex = message.LastIndexOf(
-                        ' ', maxLength);
+                    splitIndex = message.LastIndexOf(' ', maxLength);
                 }
 
                 if (splitIndex <= 0)
@@ -338,8 +552,7 @@ namespace multicorp_bot.Controllers
                     splitIndex = maxLength;
                 }
 
-                await ctx.RespondAsync(
-                    message.Substring(0, splitIndex).Trim());
+                await ctx.RespondAsync(message.Substring(0, splitIndex).Trim());
 
                 message = message.Substring(splitIndex).TrimStart();
             }
@@ -362,6 +575,106 @@ namespace multicorp_bot.Controllers
                 {
                     WriteIndented = false
                 });
+        }
+
+        private static void AppendStateEntries(JsonObject state, string property, IEnumerable<string> entries)
+        {
+            if (state[property] == null)
+            {
+                state[property] = new JsonArray();
+            }
+
+            var array = state[property]!.AsArray();
+
+            foreach (string entry in entries)
+            {
+                if (string.IsNullOrWhiteSpace(entry))
+                    continue;
+
+                bool exists = array.Any(
+                    x => x?.ToString() == entry);
+
+                if (!exists)
+                {
+                    array.Add(entry);
+                }
+            }
+        }
+
+        private static async Task SaveJson<T>(string path,T value)
+        {
+            string json = JsonSerializer.Serialize(
+                value,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
+
+            string tempPath = path + ".tmp";
+
+            await File.WriteAllTextAsync(tempPath, json);
+
+            File.Move(tempPath, path, overwrite: true);
+        }
+
+        private static async Task UpdatePublicState(GmResponse response)
+        {
+            string path = Path.Combine(CampaignPath, "state.json");
+
+            var state = JsonNode.Parse(
+                await File.ReadAllTextAsync(path))!.AsObject();
+
+            AppendStateEntries(state, "confirmedEvents", response.PublicEvents);
+
+            AppendStateEntries(state,"evidence", response.NewEvidence);
+
+            await SaveJson(path, state);
+        }
+
+        private static async Task UpdatePrivateState(GmResponse response)
+        {
+            if (response.PrivateEvents.Count == 0)
+                return;
+
+            string path = Path.Combine(CampaignPath, "gm-events.json");
+
+            var events = File.Exists(path)
+                ? JsonSerializer.Deserialize<List<string>>(
+                    await File.ReadAllTextAsync(path))
+                    ?? new List<string>()
+                : new List<string>();
+
+            foreach (string entry in response.PrivateEvents)
+            {
+                if (!string.IsNullOrWhiteSpace(entry)
+                    && !events.Contains(entry))
+                {
+                    events.Add(entry);
+                }
+            }
+
+            await SaveJson(path, events);
+        }
+
+        private static string GetProjectRoot()
+        {
+            var directory = new DirectoryInfo(
+                AppContext.BaseDirectory);
+
+            while (directory != null)
+            {
+                if (File.Exists(Path.Combine(
+                    directory.FullName,
+                    "multicorp-bot.csproj")))
+                {
+                    return directory.FullName;
+                }
+
+                directory = directory.Parent;
+            }
+
+            throw new DirectoryNotFoundException(
+                "Could not locate the Multibot project root.");
         }
     }
 }

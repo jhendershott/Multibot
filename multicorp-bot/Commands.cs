@@ -976,6 +976,13 @@ namespace multicorp_bot
             await RoleplayController.Roleplay(ctx, prompt);
         }
 
+        [Command("ooc")]
+        [Description("Asks a question to the GM Out of Character")]
+        public async Task Ooc(CommandContext ctx, [RemainingText] string prompt)
+        {
+            await RoleplayController.Ooc(ctx, prompt);
+        }
+
         [Command("rpinit")]
         [Description("Initializes the private GM campaign state.")]
         [RequireOwner]

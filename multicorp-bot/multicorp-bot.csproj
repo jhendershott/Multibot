@@ -30,20 +30,8 @@
     <None Remove="NewRelic.Agent" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="Campaigns\PriceOfPassage\canon.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Campaigns\PriceOfPassage\gm-state.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Campaigns\PriceOfPassage\initialize-gm.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Campaigns\PriceOfPassage\instructions.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Campaigns\PriceOfPassage\state.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
+    <None Update="Campaigns\**\*"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+</ItemGroup>
 </Project>
