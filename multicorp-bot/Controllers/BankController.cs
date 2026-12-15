@@ -27,57 +27,37 @@ namespace multicorp_bot
 
         public Bank AddBankEntry(DiscordGuild guild, bool isRp = false)
         {
-            var orgId = new OrgController().GetOrgId(guild);
-
-            List<Bank> getBank = MultiBotDb.Bank.AsQueryable().Where(x => x.OrgId == orgId).ToList();
-
-            if (getBank.Count == 0 && !isRp)
-            {
-                var bank = new Bank()
-                {
-                    Balance = 0,
-                    OrgId = orgId,
-                };
-                MultiBotDb.Bank.Add(bank);
-                MultiBotDb.SaveChangesAsync();
-            }
-            else if (getBank.Count == 0 && isRp)
-            {
-                var icBank = new Bank()
-                {
-                    Balance = 0,
-                    OrgId = orgId,
-                    IsRp = true
-                };
-
-                var occBank = new Bank()
-                {
-                    Balance = 0,
-                    OrgId = orgId,
-                    IsRp = false
-                };
-
-                MultiBotDb.Bank.Add(icBank);
-                MultiBotDb.Bank.Add(occBank);
-                MultiBotDb.SaveChanges();
-                
-            }
-            else
-            {
-                return getBank[0];
-            }
-            return GetBankByOrg(guild);
+            return GetBankByOrg(guild, isRp);
         }
 
         public Bank GetBankByOrg(DiscordGuild guild, bool isRp = false)
         {
             try
             {
-                return new MultiBotDb().Bank.AsQueryable().Where(x => x.OrgId == new OrgController().GetOrgId(guild) && x.IsRp == isRp).First();
+                var orgId = new OrgController().GetOrgId(guild);
+                using var db = new MultiBotDb();
+                var bank = db.Bank.SingleOrDefault(x => x.OrgId == orgId && x.IsRp == isRp);
+                if (bank != null)
+                    return bank;
+
+                bank = new Bank
+                {
+                    OrgId = orgId,
+                    IsRp = isRp,
+                    Balance = 0,
+                    Merits = 0
+                };
+                db.Bank.Add(bank);
+                // RP organizations historically initialize both account types.
+                if (isRp && !db.Bank.Any(x => x.OrgId == orgId && !x.IsRp))
+                    db.Bank.Add(new Bank { OrgId = orgId, IsRp = false, Balance = 0, Merits = 0 });
+                db.SaveChanges();
+                return bank;
             }
-            catch
+            catch (Exception e)
             {
-                return AddBankEntry(guild);
+                Console.WriteLine($"[BANK] Lookup failed for guild {guild.Id}, RP={isRp}: {e}");
+                throw;
             }
         }
 
@@ -173,16 +153,7 @@ namespace multicorp_bot
 
         public long? GetBankBalance(DiscordGuild guild, bool isRp = false)
         {
-            try
-            {
-                var bankItem = GetBankByOrg(guild, isRp);
-                return bankItem.Balance;
-            } catch (Exception e)
-            {
-                Console.WriteLine(e);
-            }
-
-            return 0;
+            return GetBankByOrg(guild, isRp).Balance;
         }
 
         public long? GetBankMeritBalance(DiscordGuild guild, bool isRp = false)
