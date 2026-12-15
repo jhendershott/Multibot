@@ -303,7 +303,9 @@ namespace multicorp_bot.Controllers
 
         private static async Task EnsureCampaignDataExists()
         {
+            Console.WriteLine($"[RP INIT] Ensuring runtime directory: {CampaignDataPath}");
             Directory.CreateDirectory(CampaignDataPath);
+            Console.WriteLine("[RP INIT] Runtime directory ready.");
 
             foreach (var filename in new[] { "state", "gm-state" })
             {
@@ -311,7 +313,13 @@ namespace multicorp_bot.Controllers
                 if (!File.Exists(destination))
                 {
                     string source = Path.Combine(CampaignPath, filename + ".template.json");
+                    Console.WriteLine($"[RP INIT] Copying template: {source} -> {destination}; source exists: {File.Exists(source)}");
                     File.Copy(source, destination, overwrite: false);
+                    Console.WriteLine($"[RP INIT] Created {destination}");
+                }
+                else
+                {
+                    Console.WriteLine($"[RP INIT] Preserving existing {destination}");
                 }
             }
 
@@ -320,39 +328,57 @@ namespace multicorp_bot.Controllers
                 string path = Path.Combine(CampaignDataPath, filename);
                 if (!File.Exists(path))
                 {
+                    Console.WriteLine($"[RP INIT] Creating empty file: {path}");
                     await SaveJson(path, Array.Empty<object>());
+                    Console.WriteLine($"[RP INIT] Created {path}");
                 }
             }
         }
 
         public async Task RoleplayInit(CommandContext ctx)
         {
+            Console.WriteLine("[RP INIT] Command received; waiting for GM lock.");
             await GmLock.WaitAsync();
+            string stage = "bootstrap runtime files";
 
             try
             {
+                Console.WriteLine($"[RP INIT] Project root: {ProjectRoot}");
+                Console.WriteLine($"[RP INIT] Campaign source: {CampaignPath}");
+                Console.WriteLine($"[RP INIT] Campaign runtime: {CampaignDataPath}");
                 await EnsureCampaignDataExists();
+                stage = "read and parse GM state";
 
                 string gmPath = Path.Combine(
                     CampaignDataPath, "gm-state.json");
 
+                Console.WriteLine($"[RP INIT] Reading GM state: {gmPath}");
                 string gmTemplate = await File.ReadAllTextAsync(gmPath);
+                Console.WriteLine($"[RP INIT] GM state read ({gmTemplate.Length} characters).");
 
                 using var existingState = JsonDocument.Parse(gmTemplate);
 
                 if (existingState.RootElement
                     .GetProperty("initialized").GetBoolean())
                 {
+                    Console.WriteLine("[RP INIT] Campaign already initialized; skipping generation.");
                     await ctx.RespondAsync(
                         "The campaign is already initialized.");
 
                     return;
                 }
 
+                stage = "Discord typing indicator";
+                Console.WriteLine($"[RP INIT] {stage}");
                 await ctx.Channel.TriggerTypingAsync();
+                stage = "load campaign context";
+                Console.WriteLine($"[RP INIT] {stage}");
 
                 var messages = await LoadCampaignContext(includeResponseFormat: false);
 
+                Console.WriteLine($"[RP INIT] Loaded {messages.Count} context messages.");
+                stage = "read initialization prompt";
+                Console.WriteLine($"[RP INIT] {stage}");
                 string initializationPrompt =
                     await File.ReadAllTextAsync(Path.Combine(CampaignPath, "initialize-gm.txt"));
 
@@ -369,9 +395,14 @@ namespace multicorp_bot.Controllers
                     MaxOutputTokenCount = 4000
                 };
 
+                stage = "OpenAI initialization request";
+                Console.WriteLine($"[RP INIT] Sending request; model: {Model}; max output tokens: {options.MaxOutputTokenCount}");
                 ChatCompletion response =
                     await Client.Value.CompleteChatAsync(messages, options);
 
+                Console.WriteLine($"[RP INIT] OpenAI finish reason: {response.FinishReason}");
+                LogUsage(response);
+                stage = "check OpenAI finish reason";
                 if (response.FinishReason != ChatFinishReason.Stop)
                 {
                     throw new InvalidOperationException("GM initialization did not complete.");
@@ -379,9 +410,18 @@ namespace multicorp_bot.Controllers
 
                 string json = string.Concat(response.Content.Select(x => x.Text));
 
+                stage = "parse generated JSON";
+                Console.WriteLine($"[RP INIT] Parsing response ({json.Length} characters).");
                 using var document = JsonDocument.Parse(json);
 
+                stage = "validate generated GM state";
                 var root = document.RootElement;
+                Console.WriteLine($"[RP INIT] JSON root kind: {root.ValueKind}");
+                if (root.ValueKind == JsonValueKind.Object)
+                {
+                    foreach (var property in root.EnumerateObject())
+                        Console.WriteLine($"[RP INIT] JSON property: {property.Name} ({property.Value.ValueKind})");
+                }
 
                 if (!root.GetProperty("initialized").GetBoolean()
                     || root.GetProperty("campaignId").GetString()
@@ -393,6 +433,8 @@ namespace multicorp_bot.Controllers
                         "Invalid GM state.");
                 }
 
+                stage = "serialize validated GM state";
+                Console.WriteLine("[RP INIT] GM state validation passed.");
                 string formattedJson = JsonSerializer.Serialize(
                     root,
                     new JsonSerializerOptions
@@ -402,12 +444,15 @@ namespace multicorp_bot.Controllers
 
                 string tempPath = gmPath + ".tmp";
 
+                stage = "write temporary GM state";
+                Console.WriteLine($"[RP INIT] Writing temporary file: {tempPath}");
                 await File.WriteAllTextAsync(
                     tempPath, formattedJson);
 
+                stage = "replace GM state";
                 File.Move(tempPath, gmPath, overwrite: true);
-
-                LogUsage(response);
+                Console.WriteLine("[RP INIT] GM state saved successfully.");
+                stage = "send Discord confirmation";
 
                 await ctx.RespondAsync(
                     "Campaign successfully initialized. " +
@@ -416,9 +461,16 @@ namespace multicorp_bot.Controllers
             }
             catch (Exception ex)
             {
-                Console.WriteLine(
-                    $"[Roleplay] Initialization failed: " +
-                    ex.GetType().Name);
+                Console.WriteLine($"[RP INIT] FAILED at stage: {stage}");
+                Console.WriteLine($"[RP INIT] Exception type: {ex.GetType().FullName}");
+                // JSON/API exception messages can contain private response data.
+                if (ex is IOException || ex is UnauthorizedAccessException)
+                    Console.WriteLine($"[RP INIT] Error: {ex.Message}");
+                else if (ex is JsonException jsonError)
+                    Console.WriteLine($"[RP INIT] JSON error at line {jsonError.LineNumber}, byte {jsonError.BytePositionInLine}");
+                else if (ex is InvalidOperationException && stage != "OpenAI initialization request")
+                    Console.WriteLine($"[RP INIT] Error: {ex.Message}");
+                Console.WriteLine($"[RP INIT] Stack trace: {ex.StackTrace}");
 
                 await ctx.RespondAsync(
                     "Campaign initialization failed.");
@@ -426,6 +478,7 @@ namespace multicorp_bot.Controllers
             finally
             {
                 GmLock.Release();
+                Console.WriteLine("[RP INIT] GM lock released.");
             }
         }
 
