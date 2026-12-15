@@ -68,18 +68,22 @@ namespace multicorp_bot.Controllers
             - Keep responses concise and suitable for Discord.
         ";
 
-        private static async Task<List<ChatMessage>> LoadCampaignContext(bool includeGmState = false)
+        private static async Task<List<ChatMessage>> LoadCampaignContext(bool includeGmState = false, bool includeResponseFormat = true)
         {
             var instructions = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "instructions.txt"));
-            var responseFormat = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "response-format.txt"));
             var canon = await LoadCompactJson(Path.Combine(CampaignPath, "canon.json"));
             var state = await LoadCompactJson(Path.Combine(CampaignDataPath, "state.json"));
             var messages = new List<ChatMessage>
             {
                 new SystemChatMessage(instructions),
-                new SystemChatMessage(responseFormat),
                 new SystemChatMessage($"<campaign_canon>{canon}</campaign_canon>")
             };
+
+            if (includeResponseFormat)
+            {
+                var responseFormat = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "response-format.txt"));
+                messages.Add(new SystemChatMessage(responseFormat));
+            }
 
             if (includeGmState)
             {
@@ -265,7 +269,7 @@ namespace multicorp_bot.Controllers
             try
             {
                 await ctx.Channel.TriggerTypingAsync();
-                var messages = await LoadCampaignContext(includeGmState: false);
+                var messages = await LoadCampaignContext(includeGmState: false, includeResponseFormat: false);
                 messages.Add(new SystemChatMessage(
                     "Answer out of character using only known " +
                     "campaign information. Do not advance the " +
@@ -297,12 +301,38 @@ namespace multicorp_bot.Controllers
             }
         }
 
+        private static async Task EnsureCampaignDataExists()
+        {
+            Directory.CreateDirectory(CampaignDataPath);
+
+            foreach (var filename in new[] { "state", "gm-state" })
+            {
+                string destination = Path.Combine(CampaignDataPath, filename + ".json");
+                if (!File.Exists(destination))
+                {
+                    string source = Path.Combine(CampaignPath, filename + ".template.json");
+                    File.Copy(source, destination, overwrite: false);
+                }
+            }
+
+            foreach (var filename in new[] { "gm-events.json", "conversation.json" })
+            {
+                string path = Path.Combine(CampaignDataPath, filename);
+                if (!File.Exists(path))
+                {
+                    await SaveJson(path, Array.Empty<object>());
+                }
+            }
+        }
+
         public async Task RoleplayInit(CommandContext ctx)
         {
             await GmLock.WaitAsync();
 
             try
             {
+                await EnsureCampaignDataExists();
+
                 string gmPath = Path.Combine(
                     CampaignDataPath, "gm-state.json");
 
@@ -321,7 +351,7 @@ namespace multicorp_bot.Controllers
 
                 await ctx.Channel.TriggerTypingAsync();
 
-                var messages = await LoadCampaignContext();
+                var messages = await LoadCampaignContext(includeResponseFormat: false);
 
                 string initializationPrompt =
                     await File.ReadAllTextAsync(Path.Combine(CampaignPath, "initialize-gm.txt"));
@@ -336,7 +366,7 @@ namespace multicorp_bot.Controllers
                 var options = new ChatCompletionOptions
                 {
                     ResponseFormat = ChatResponseFormat.CreateJsonObjectFormat(),
-                    MaxOutputTokenCount = 500
+                    MaxOutputTokenCount = 4000
                 };
 
                 ChatCompletion response =
