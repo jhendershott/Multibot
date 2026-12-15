@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Text.Json.Nodes;
@@ -131,11 +132,6 @@ namespace multicorp_bot.Controllers
 
                 var messages = await LoadCampaignContext(includeGmState: true);
 
-                // Load structured response instructions
-                string responseFormat = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "response-format.txt"));
-
-                messages.Add(new SystemChatMessage(responseFormat));
-
                 // Load conversation history
                 var history = await LoadConversationHistory();
 
@@ -192,7 +188,8 @@ namespace multicorp_bot.Controllers
                     || string.IsNullOrWhiteSpace(gmResponse.Narrative)
                     || gmResponse.PublicEvents == null
                     || gmResponse.NewEvidence == null
-                    || gmResponse.PrivateEvents == null)
+                    || gmResponse.PrivateEvents == null
+                    || !IsValidAssignment(gmResponse.Assignment))
                 {
                     await ctx.RespondAsync(
                         "The GM returned an invalid response.");
@@ -213,7 +210,10 @@ namespace multicorp_bot.Controllers
                 Console.WriteLine("[GM] State updates saved.");
                 Console.WriteLine($"[GM] Campaign path: {CampaignPath}");
 
-                string message = gmResponse.Narrative;
+                string message = FormatGmResponse(gmResponse);
+                Console.WriteLine($"[GM] Assignment: {gmResponse.Assignment?.Title ?? "None"}");
+                Console.WriteLine($"[GM] Required objectives: {gmResponse.Assignment?.RequiredObjectives.Count ?? 0}");
+                Console.WriteLine($"[GM] Optional objectives: {gmResponse.Assignment?.OptionalObjectives.Count ?? 0}");
 
                 if (string.IsNullOrWhiteSpace(message))
                 {
@@ -532,6 +532,47 @@ namespace multicorp_bot.Controllers
                     $"[Roleplay] Cached input tokens: " +
                     $"{response.Usage.InputTokenDetails?.CachedTokenCount ?? 0}");
             }
+        }
+
+        private static bool IsValidAssignment(GmAssignment? assignment)
+        {
+            if (assignment == null) return true;
+            return !string.IsNullOrWhiteSpace(assignment.Title)
+                && assignment.RequiredObjectives != null
+                && assignment.RequiredObjectives.Count > 0
+                && assignment.RequiredObjectives.All(x => !string.IsNullOrWhiteSpace(x))
+                && assignment.OptionalObjectives != null
+                && assignment.OptionalObjectives.All(x => !string.IsNullOrWhiteSpace(x))
+                && assignment.CompletionRequirements != null
+                && assignment.CompletionRequirements.Count > 0
+                && assignment.CompletionRequirements.All(x => !string.IsNullOrWhiteSpace(x))
+                && !string.IsNullOrWhiteSpace(assignment.ExpectedOutcome)
+                && !string.IsNullOrWhiteSpace(assignment.NextStep);
+        }
+
+        private static string FormatGmResponse(GmResponse response)
+        {
+            var message = new StringBuilder(response.Narrative.Trim());
+            var assignment = response.Assignment;
+            if (assignment == null) return message.ToString();
+
+            message.AppendLine().AppendLine();
+            message.AppendLine($"**Assignment: {assignment.Title.Trim()}**");
+            void AppendList(string heading, IEnumerable<string> items)
+            {
+                message.AppendLine().AppendLine($"**{heading}**");
+                foreach (var item in items)
+                    message.AppendLine($"- {item.Trim()}");
+            }
+            AppendList("Required Objectives", assignment.RequiredObjectives);
+            if (assignment.OptionalObjectives.Count > 0)
+                AppendList("Optional Objectives", assignment.OptionalObjectives);
+            AppendList("Completion Requirements", assignment.CompletionRequirements);
+            message.AppendLine().AppendLine("**Expected Outcome**");
+            message.AppendLine(assignment.ExpectedOutcome.Trim());
+            message.AppendLine().AppendLine("**Next Step**");
+            message.AppendLine(assignment.NextStep.Trim());
+            return message.ToString().Trim();
         }
 
         private static async Task SendResponse(CommandContext ctx, string message)
