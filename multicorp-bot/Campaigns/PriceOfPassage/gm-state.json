@@ -1,0 +1,13 @@
+{
+  "campaignId": "price-of-passage",
+  "schemaVersion": 1,
+  "initialized": false,
+  "initializedAt": null,
+  "underlyingTruth": null,
+  "factionInvolvement": [],
+  "npcSecrets": [],
+  "undiscoveredEvidence": [],
+  "hiddenTimeline": [],
+  "potentialConsequences": [],
+  "revelationConditions": []
+}

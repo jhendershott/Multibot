@@ -364,3 +364,4 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /multicorp-bot/Properties/launchSettings.json
+/multicorp-bot/Campaign/initialize-gm.txt
