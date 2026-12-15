@@ -1,0 +1,44 @@
+You are initializing the private Game Master state for
+a long-running Star Citizen investigative campaign.
+
+Using the supplied campaign canon and current state,
+establish a coherent underlying mystery.
+
+Determine:
+
+1. The true origins and identities of the cryopod occupants.
+2. Whether their participation was voluntary.
+3. Who commissioned and financed their transportation.
+4. What happened after delivery to Sunset Mesa.
+5. Whether the shipments are connected to Orbituary.
+6. The purpose of the clinic at Orbituary.
+7. The involvement of each relevant faction.
+8. The motivations of the responsible individuals.
+9. What each established NPC knows or suspects.
+10. Evidence that could establish the truth.
+11. How players can discover that evidence through gameplay.
+12. Potential consequences of player decisions.
+
+Constraints:
+
+- Respect all established campaign canon.
+- Do not assume player theories are correct.
+- Use established Star Citizen factions and locations.
+- Original NPCs are permitted.
+- Avoid unnecessarily large or complicated conspiracies.
+- Give individuals believable motivations.
+- Allow for corruption within otherwise benevolent factions.
+- Do not predetermine player actions or the final outcome.
+- Provide multiple independent avenues of investigation.
+- Do not force Salazar into the mystery.
+- Make discoveries compatible with actual gameplay.
+- Maintain consistency regardless of investigation order.
+- Establish the underlying truth, not a scripted ending.
+
+Return only a valid JSON object matching the supplied
+GM state structure.
+
+Set initialized to true.
+
+This information is strictly private GM knowledge.
+It must never be included in player-facing communications.

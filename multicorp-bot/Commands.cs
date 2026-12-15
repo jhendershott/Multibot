@@ -28,6 +28,7 @@ namespace multicorp_bot
         readonly DispatchController DispatchController;
         readonly FactionController FactionController;
         readonly BankController BankController;
+        readonly RoleplayController RoleplayController;
         //Dan: I added variables here cause i didnt know how else to have them persist between commands and calls and stuff, idk if theres a better way
         //Other code added is CreateBoard(), UpdateBoard(), !view and then some changes to AcceptDispatch and GetWorkOrders so I could accomodate specific fishing of the iD when asked with !view.
         //
@@ -43,6 +44,7 @@ namespace multicorp_bot
             DispatchController = new DispatchController();
             FactionController = new FactionController();
             BankController = new BankController();
+            RoleplayController = new RoleplayController();
             PermissionsHelper.LoadPermissions();
         }
 
@@ -968,6 +970,27 @@ namespace multicorp_bot
             return Task.CompletedTask;
         }
 
+        [Command("rp")]
+        public async Task Roleplay( CommandContext ctx, [RemainingText] string prompt)
+        {
+            await RoleplayController.Roleplay(ctx, prompt);
+        }
+
+        [Command("ooc")]
+        [Description("Asks a question to the GM Out of Character")]
+        public async Task Ooc(CommandContext ctx, [RemainingText] string prompt)
+        {
+            await RoleplayController.Ooc(ctx, prompt);
+        }
+
+        [Command("rpinit")]
+        [Description("Initializes the private GM campaign state.")]
+        [RequireOwner]
+        public async Task InitializeCampaign(CommandContext ctx)
+        {
+            await RoleplayController.RoleplayInit(ctx);
+        }
+        
         public async Task BankBundle(CommandContext ctx, string command = null, string amount = null, string type = null)
         {
             BankController BankController = new BankController();

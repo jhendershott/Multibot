@@ -1,0 +1,131 @@
+{
+  "campaignId": "price-of-passage",
+  "universe": "Star Citizen",
+  "campaignName": "The Price of Passage",
+  "tone": {
+    "dark": true,
+    "moralAmbiguity": true,
+    "allowBetrayal": true,
+    "loreAccuracy": true,
+    "playerAgency": true
+  },
+  "characters": [
+    {
+      "name": "William Nathaniel Rogers",
+      "preferredName": "Will",
+      "age": 40,
+      "occupation": "Salvager, cargo hauler and entrepreneur",
+      "personality": [
+        "Pragmatic",
+        "Fiercely loyal",
+        "Dry sense of humor",
+        "Distrustful of authority",
+        "Protective of Amelia"
+      ],
+      "background": [
+        "Raised in a poor mining family.",
+        "Served in UEE Navy Military Waste Management.",
+        "Lost most of his family in a mining disaster.",
+        "Acquired a Cutlass through a debt arrangement with Salazar.",
+        "Was kidnapped and pressganged by criminals in Pyro.",
+        "Met Amelia during captivity.",
+        "Escaped captivity alongside Amelia.",
+        "Served time in Klescher.",
+        "Participated in operations against XenoThreat.",
+        "Was falsely implicated as a Slicer ally.",
+        "Lost his ships and assets following confiscation.",
+        "Returned to Pyro with Amelia.",
+        "Worked alongside Citizens for Prosperity.",
+        "Participated in the defense of Pyro against Frontier Fighters.",
+        "Recovered and rebuilt his original Cutlass, the Tachi."
+      ],
+      "motivations": [
+        "Protect Amelia.",
+        "Maintain their independence.",
+        "Expose exploitation and corruption.",
+        "Determine whether Citizens for Prosperity has betrayed its ideals."
+      ]
+    },
+    {
+      "name": "Amelia",
+      "age": null,
+      "occupation": "Independent spacer",
+      "personality": [
+        "Observant",
+        "Pragmatic",
+        "Quiet",
+        "Organized",
+        "Highly capable in combat",
+        "Loyal to Will"
+      ],
+      "background": [
+        "Awoke in a medical facility without memories or identification.",
+        "Possessed a rare paper book marked Amelia.",
+        "Was kidnapped by criminals operating in Pyro.",
+        "Worked as a quartermaster during captivity.",
+        "Met Will and helped him recover from his injuries.",
+        "Escaped captivity alongside Will.",
+        "Demonstrated unexpected combat abilities.",
+        "Worked alongside Citizens for Prosperity.",
+        "Participated in operations against Frontier Fighters."
+      ],
+      "unresolvedMysteries": [
+        "Her identity before losing her memory.",
+        "The origins of her combat abilities.",
+        "The significance of her book."
+      ]
+    }
+  ],
+  "relationship": {
+    "characters": ["Will", "Amelia"],
+    "status": "Committed partners, effectively married",
+    "description": "Inseparable and deeply loyal to one another."
+  },
+  "home": {
+    "location": "Dunboro",
+    "planet": "microTech",
+    "system": "Stanton",
+    "primaryResidence": "RSI Zeus"
+  },
+  "ships": [
+    {
+      "name": "Tachi",
+      "type": "Rebuilt and heavily modified Cutlass"
+    },
+    {
+      "name": "Zeus",
+      "type": "RSI Zeus"
+    }
+  ],
+  "factionRelationships": [
+    {
+      "faction": "Hurston Dynamics",
+      "attitude": "Distrustful"
+    },
+    {
+      "faction": "Dead Saints",
+      "attitude": "Distrustful but willing to work with them"
+    },
+    {
+      "faction": "XenoThreat",
+      "attitude": "Hostile"
+    },
+    {
+      "faction": "Headhunters",
+      "attitude": "Hostile"
+    },
+    {
+      "faction": "Citizens for Prosperity",
+      "attitude": "Supportive but increasingly concerned"
+    }
+  ],
+  "recurringNPCs": [
+    {
+      "name": "Salazar",
+      "role": "Former financier and criminal associate",
+      "status": "Missing",
+      "relationship": "Unresolved and antagonistic",
+      "currentLocation": null
+    }
+  ]
+}
