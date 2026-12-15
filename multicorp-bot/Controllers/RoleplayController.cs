@@ -47,8 +47,7 @@ namespace multicorp_bot.Controllers
         
         private const int MaxHistoryMessages = 20;
 
-        private static readonly string HistoryPath =
-            Path.Combine(CampaignPath, "conversation.json");
+        private static readonly string HistoryPath = Path.Combine(CampaignDataPath, "conversation.json");
 
         private const string SystemPrompt = @"
             You are a game master for a Star Citizen roleplaying campaign.
@@ -74,7 +73,7 @@ namespace multicorp_bot.Controllers
             var instructions = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "instructions.txt"));
             var responseFormat = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "response-format.txt"));
             var canon = await LoadCompactJson(Path.Combine(CampaignPath, "canon.json"));
-            var state = await LoadCompactJson(Path.Combine(CampaignPath, "state.json"));
+            var state = await LoadCompactJson(Path.Combine(CampaignDataPath, "state.json"));
             var messages = new List<ChatMessage>
             {
                 new SystemChatMessage(instructions),
@@ -84,8 +83,8 @@ namespace multicorp_bot.Controllers
 
             if (includeGmState)
             {
-                var gmEventsPath = Path.Combine(CampaignPath, "gm-events.json");
-                var gmState = await LoadCompactJson(Path.Combine(CampaignPath, "gm-state.json"));
+                var gmEventsPath = Path.Combine(CampaignDataPath, "gm-events.json");
+                var gmState = await LoadCompactJson(Path.Combine(CampaignDataPath, "gm-state.json"));
                 var gmEvents = await LoadCompactJson(gmEventsPath);
                 messages.Add(new SystemChatMessage($"<private_gm_state>{gmState}</private_gm_state>"));
                 messages.Add(new SystemChatMessage("Never disclose undiscovered GM information."));
@@ -110,7 +109,7 @@ namespace multicorp_bot.Controllers
             try
             {
                 string gmPath = Path.Combine(
-                    CampaignPath, "gm-state.json");
+                    CampaignDataPath, "gm-state.json");
 
                 if (!File.Exists(gmPath))
                 {
@@ -305,7 +304,7 @@ namespace multicorp_bot.Controllers
             try
             {
                 string gmPath = Path.Combine(
-                    CampaignPath, "gm-state.json");
+                    CampaignDataPath, "gm-state.json");
 
                 string gmTemplate = await File.ReadAllTextAsync(gmPath);
 
@@ -660,7 +659,7 @@ namespace multicorp_bot.Controllers
 
         private static async Task UpdatePublicState(GmResponse response)
         {
-            string path = Path.Combine(CampaignPath, "state.json");
+            string path = Path.Combine(CampaignDataPath, "state.json");
 
             var state = JsonNode.Parse(
                 await File.ReadAllTextAsync(path))!.AsObject();
@@ -677,7 +676,7 @@ namespace multicorp_bot.Controllers
             if (response.PrivateEvents.Count == 0)
                 return;
 
-            string path = Path.Combine(CampaignPath, "gm-events.json");
+            string path = Path.Combine(CampaignDataPath, "gm-events.json");
 
             var events = File.Exists(path)
                 ? JsonSerializer.Deserialize<List<string>>(
