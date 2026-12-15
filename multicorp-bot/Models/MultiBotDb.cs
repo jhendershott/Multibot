@@ -37,7 +37,11 @@ namespace multicorp_bot
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseNpgsql(Environment.GetEnvironmentVariable("POSTGRESCONNECTIONSTRING"));
+                var connectionString = Environment.GetEnvironmentVariable("POSTGRESCONNECTIONSTRING");
+                if (string.IsNullOrWhiteSpace(connectionString))
+                    throw new InvalidOperationException("POSTGRESCONNECTIONSTRING is missing or empty.");
+
+                optionsBuilder.UseNpgsql(connectionString);
             }
         }
 
