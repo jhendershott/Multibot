@@ -4,6 +4,7 @@ Return every roleplay response as a valid JSON object
 containing the following properties:
 
 narrative: string
+assignment: object or null
 publicEvents: array of strings
 newEvidence: array of strings
 privateEvents: array of strings
@@ -13,6 +14,32 @@ NARRATIVE
 - Contains only information visible to the players.
 - Keep it between 50 and 150 words by default.
 - Never include private GM knowledge.
+- Put gameplay objectives in assignment, not narrative.
+
+ASSIGNMENT
+
+All top-level properties must be present. Return assignment as
+null only when no gameplay assignment is introduced, clarified
+or updated. NPC requests requiring gameplay MUST have an assignment.
+
+The assignment object must contain all of these properties:
+
+title: string
+requiredObjectives: array of strings (at least one)
+optionalObjectives: array of strings (empty if none)
+completionRequirements: array of strings (at least one)
+expectedOutcome: string
+nextStep: string
+
+Use plain strings without Markdown bullet prefixes. The application
+renders the assignment for Discord. Include quantities, locations,
+real gameplay mechanics, acceptable alternatives and practical evidence.
+Preserve established requirements when clarifying existing assignments.
+Do not reveal private knowledge or promise unconfirmed discoveries.
+Never put objectives exclusively in publicEvents. Public events are
+persistent records and are not directly displayed to players.
+Before returning JSON, verify that any requested gameplay has a
+non-null assignment and every required objective is actionable.
 
 PUBLIC EVENTS
 - Record significant events known to the players.
