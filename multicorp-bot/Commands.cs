@@ -1376,7 +1376,13 @@ namespace multicorp_bot
                         var loanCntMgs = await ctx.RespondAsync($"You have {loans.Count} outstanding loans. What is the is the id of the loan which you'd like to make a payment?");
                         var viewEmbed = await LoanView(ctx);
                         var loanIdMsg = await interactivity.WaitForMessageAsync(xm => xm.Author.Id == ctx.User.Id, TimeSpan.FromMinutes(5));
-                        loan = loans.Find(x => x.LoanId == int.Parse(loanIdMsg.Result.Content));
+                        if (!int.TryParse(loanIdMsg.Result?.Content, out int pickedLoanId)
+                            || loans.Find(x => x.LoanId == pickedLoanId) is not Loans picked)
+                        {
+                            await ctx.RespondAsync("That isn't a valid loan ID, so no payment was made.");
+                            return;
+                        }
+                        loan = picked;
 
                         await loanIdMsg.Result.DeleteAsync();
                     }
@@ -1389,14 +1395,26 @@ namespace multicorp_bot
                     var balmsg = await ctx.RespondAsync($"Your current balance is {loan.RemainingAmount} much of your loan would you like to repay");
                     var amountmsg = await interactivity.WaitForMessageAsync(xm => xm.Author.Id == ctx.User.Id, TimeSpan.FromMinutes(5));
 
+                    if (!InputHelpers.TryParsePositiveInt(amountmsg.Result?.Content, out int paymentAmount))
+                    {
+                        await ctx.RespondAsync("I didn't get a valid payment amount (or you timed out), so no payment was made.");
+                        return;
+                    }
+
                     if (loan.FunderId == 0)
                     {
                         var confirmMsg = await ctx.RespondAsync($"Waiting for a Bankerconfirm this payment, you have 10 minutes to confirm, please type 'yes' or 'confirm'");
                         var confirm = await interactivity.WaitForMessageAsync(xm => bankers.Contains(xm.Author.Id));
-                        if (bankers.Contains(confirm.Result.Author.Id) && confirm.Result.Content.Contains("yes") || confirm.Result.Content.Contains("confirm"))
+                        if (confirm.Result != null
+                            && bankers.Contains(confirm.Result.Author.Id)
+                            && (confirm.Result.Content.Contains("yes") || confirm.Result.Content.Contains("confirm")))
                         {
-                            LoanController.MakePayment(loan.LoanId, int.Parse(amountmsg.Result.Content));
-                            await ctx.RespondAsync($"Payment of {FormatHelpers.FormattedNumber(amountmsg.Result.Content)} has been confirmed for loan: {loan.LoanId}. The new balance is {LoanController.GetLoanById(loan.LoanId).RemainingAmount}");
+                            LoanController.MakePayment(loan.LoanId, paymentAmount);
+                            await ctx.RespondAsync($"Payment of {FormatHelpers.FormattedNumber(paymentAmount.ToString())} has been confirmed for loan: {loan.LoanId}. The new balance is {LoanController.GetLoanById(loan.LoanId).RemainingAmount}");
+                        }
+                        else
+                        {
+                            await ctx.RespondAsync("No banker confirmed this payment in time, so it was not applied.");
                         }
 
                         await Task.WhenAll(new Task[] {
@@ -1411,10 +1429,15 @@ namespace multicorp_bot
                         var fundedMember = await ctx.Guild.GetMemberAsync(ulong.Parse(MemberController.GetMemberById(loan.FunderId.GetValueOrDefault()).DiscordId));
                         var confirmMsg = await ctx.RespondAsync($"{fundedMember.Mention} Please confirm this payment, you have 10 minutes to confirm, please type 'yes' or 'confirm'");
                         var confirm = (await interactivity.WaitForMessageAsync(xm => xm.Author.Id == fundedMember.Id, TimeSpan.FromMinutes(10)));
-                        if (confirm.Result.Content.Contains("yes") || confirm.Result.Content.Contains("confirm"))
+                        if (confirm.Result != null
+                            && (confirm.Result.Content.Contains("yes") || confirm.Result.Content.Contains("confirm")))
                         {
-                            LoanController.MakePayment(loan.LoanId, int.Parse(amountmsg.Result.Content));
-                            await ctx.RespondAsync($"Payment of {FormatHelpers.FormattedNumber(amountmsg.Result.Content)} has been confirmed for loan - {loan.LoanId}: The new balance is {LoanController.GetLoanById(loan.LoanId).RemainingAmount}");
+                            LoanController.MakePayment(loan.LoanId, paymentAmount);
+                            await ctx.RespondAsync($"Payment of {FormatHelpers.FormattedNumber(paymentAmount.ToString())} has been confirmed for loan - {loan.LoanId}: The new balance is {LoanController.GetLoanById(loan.LoanId).RemainingAmount}");
+                        }
+                        else
+                        {
+                            await ctx.RespondAsync("The funder did not confirm this payment in time, so it was not applied.");
                         }
 
                         await Task.WhenAll(new Task[] {
@@ -1422,7 +1445,7 @@ namespace multicorp_bot
                             Task.Run(() => balmsg.DeleteAsync()),
                             Task.Run(() => amountmsg.Result.DeleteAsync()),
                             Task.Run(() => confirmMsg.DeleteAsync()),
-                            Task.Run(() => confirm.Result.DeleteAsync())
+                            Task.Run(() => confirm.Result?.DeleteAsync() ?? Task.CompletedTask)
                         });
                     }
 
