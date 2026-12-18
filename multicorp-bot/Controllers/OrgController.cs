@@ -16,68 +16,52 @@ namespace multicorp_bot.Controllers
 
         public int AddOrg(DiscordGuild guild)
         {
-            try
-            {
-                if (MultiBotDb.Orgs.Any(o => o.DiscordId == guild.Id.ToString())) return GetOrgId(guild);
-
-                var orgContext = MultiBotDb.Orgs;
-                var org = new Orgs()
-                {
-                    OrgName = guild.Name,
-                    DiscordId = guild.Id.ToString()
-                };
-
-                orgContext.Add(org);
-                MultiBotDb.SaveChanges();
-            } catch (Exception e)
-            {
-                Console.WriteLine(e);
-            }
             return GetOrgId(guild);
         }
 
         public bool isRpOrg(DiscordGuild guild)
         {
-            return MultiBotDb.Orgs.AsQueryable().Where(x => x.Id == GetOrgId(guild)).First().IsRp;
+            var id = GetOrgId(guild);
+            return MultiBotDb.Orgs.Single(x => x.Id == id).IsRp;
         }
 
         public void UpdateDiscordId(DiscordGuild guild)
         {
-            var orgContext = MultiBotDb.Orgs;
-            try
-            {
-                var org = orgContext.Single(x => x.OrgName == guild.Name);
-                if (org.DiscordId == null)
-                {
-                    org.DiscordId = guild.Id.ToString();
-                    orgContext.Update(org);
-                    MultiBotDb.SaveChanges();
-                }
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-            }
+            GetOrgId(guild);
         }
 
         public int GetOrgId(DiscordGuild guild)
         {
-            var orgContext = MultiBotDb.Orgs;
             try
             {
-                var org = orgContext.Single(x => x.OrgName == guild.Name);
-                if(org.DiscordId == null)
+                var discordId = guild.Id.ToString();
+                var org = MultiBotDb.Orgs
+                    .Where(x => x.DiscordId == discordId)
+                    .OrderBy(x => x.Id)
+                    .FirstOrDefault();
+                if (org != null)
+                    return org.Id;
+
+                org = MultiBotDb.Orgs
+                    .Where(x => x.OrgName == guild.Name && (x.DiscordId == null || x.DiscordId == ""))
+                    .OrderBy(x => x.Id)
+                    .FirstOrDefault();
+                if (org != null)
                 {
-                    org.DiscordId = guild.Id.ToString();
-                    orgContext.Update(org);
+                    org.DiscordId = discordId;
                     MultiBotDb.SaveChanges();
+                    return org.Id;
                 }
+
+                org = new Orgs { OrgName = guild.Name, DiscordId = discordId };
+                MultiBotDb.Orgs.Add(org);
+                MultiBotDb.SaveChanges();
                 return org.Id;
             }
-            catch(Exception e)
+            catch (Exception e)
             {
-                Console.WriteLine(e);
-                return AddOrg(guild);
+                Console.WriteLine($"[ORG] Lookup failed for guild {guild.Id}: {e}");
+                throw;
             }
         }
 

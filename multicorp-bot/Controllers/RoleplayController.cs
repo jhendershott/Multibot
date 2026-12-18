@@ -392,7 +392,7 @@ namespace multicorp_bot.Controllers
                 var options = new ChatCompletionOptions
                 {
                     ResponseFormat = ChatResponseFormat.CreateJsonObjectFormat(),
-                    MaxOutputTokenCount = 4000
+                    MaxOutputTokenCount = 10000
                 };
 
                 stage = "OpenAI initialization request";
@@ -796,8 +796,8 @@ namespace multicorp_bot.Controllers
                 directory = directory.Parent;
             }
 
-            throw new DirectoryNotFoundException(
-                "Could not locate the Multibot project root.");
+            // Published applications do not include the project file.
+            return AppContext.BaseDirectory;
         }
     }
 }

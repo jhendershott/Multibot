@@ -367,3 +367,8 @@ MigrationBackup/
 FodyWeavers.xsd
 /multicorp-bot/Properties/launchSettings.json
 /multicorp-bot/Campaign/initialize-gm.txt
+
+# Local deployment credentials
+.env
+.env.*
+!.env.example

@@ -23,12 +23,12 @@ namespace multicorp_bot
 		public string ComponentAction;
 		public string ComponentId;
 
-		public async void Parse()
+		public async Task ParseAsync()
 		{
 			switch (ComponentAction)
 			{
 				case "accept_order":
-					new WorkOrderController().AcceptWorkOrder(EventArgs.User, EventArgs.Guild, EventArgs.Channel, ComponentId);
+					await new WorkOrderController().AcceptWorkOrder(EventArgs.User, EventArgs.Guild, EventArgs.Channel, ComponentId);
 					await new Commands().UpdateJobBoard(EventArgs.Guild, EventArgs.Channel);
 					break;
 				case "help":
