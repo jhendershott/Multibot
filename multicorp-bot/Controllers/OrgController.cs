@@ -35,12 +35,17 @@ namespace multicorp_bot.Controllers
             try
             {
                 var discordId = guild.Id.ToString();
-                var org = MultiBotDb.Orgs.SingleOrDefault(x => x.DiscordId == discordId);
+                var org = MultiBotDb.Orgs
+                    .Where(x => x.DiscordId == discordId)
+                    .OrderBy(x => x.Id)
+                    .FirstOrDefault();
                 if (org != null)
                     return org.Id;
 
-                org = MultiBotDb.Orgs.SingleOrDefault(x =>
-                    x.OrgName == guild.Name && (x.DiscordId == null || x.DiscordId == ""));
+                org = MultiBotDb.Orgs
+                    .Where(x => x.OrgName == guild.Name && (x.DiscordId == null || x.DiscordId == ""))
+                    .OrderBy(x => x.Id)
+                    .FirstOrDefault();
                 if (org != null)
                 {
                     org.DiscordId = discordId;

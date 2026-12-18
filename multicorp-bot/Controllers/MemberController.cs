@@ -34,7 +34,7 @@ namespace multicorp_bot.Controllers
             memberContext.Add(member);
             MultiBotDb.SaveChanges();
 
-            return GetMemberId(name, orgid, dcMember);
+            return member.UserId;
         }
 
         public Member GetMemberById(int id)
@@ -90,23 +90,25 @@ namespace multicorp_bot.Controllers
         {
             var orgId = new OrgController().GetOrgId(guild);
             var memberCtx = MultiBotDb.Member;
-            if (memberCtx.Any(x => x.DiscordId == member.Id.ToString() && x.OrgId == orgId))
+            var existingMember = memberCtx
+                .Where(x => x.DiscordId == member.Id.ToString() && x.OrgId == orgId)
+                .OrderBy(x => x.UserId)
+                .FirstOrDefault();
+            if (existingMember != null)
             {
-                return memberCtx.Single(x => x.DiscordId == member.Id.ToString() && x.OrgId == orgId);
+                return existingMember;
             }
-            else
+
+            DiscordMember dcMem = await guild.GetMemberAsync(member.Id);
+            var name = dcMem.Nickname ?? dcMem.DisplayName;
+            var memberId = AddMember(name, orgId, dcMem);
+            if (!memberId.HasValue)
             {
-                DiscordMember dcMem = await guild.GetMemberAsync(member.Id);
-                if (dcMem.Nickname != null)
-                {
-                    AddMember(dcMem.Nickname, orgId, dcMem);
-                }
-                else
-                {
-                    AddMember(dcMem.DisplayName, orgId, dcMem);
-                }
-                return memberCtx.Single(x => x.DiscordId == member.Id.ToString() && x.OrgId == orgId);
+                throw new InvalidOperationException("Failed to create a member record.");
             }
+
+            return memberCtx.Find(memberId.Value)
+                ?? throw new InvalidOperationException("The newly created member record could not be found.");
         }
 
         public async Task<DiscordMember> GetDiscordMemberByMemberId(DiscordGuild guild, int memberId)
