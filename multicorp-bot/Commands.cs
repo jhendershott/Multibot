@@ -838,6 +838,10 @@ namespace multicorp_bot
             await ctx.Channel.SendMessageAsync(sp);
         }
 
+        // Disabled: !rescue was re-broadcasting dispatches every 4 minutes with no cap
+        // (fallback loop) and polling GetAllMembersAsync, causing Discord rate limits.
+        // Re-enable only after the loops are bounded and rate-limit safe.
+        /*
         [Command("rescue")]
         public async Task RequestRescue(CommandContext ctx)
         {
@@ -939,28 +943,29 @@ namespace multicorp_bot
                     await acceptorDm.SendMessageAsync($"{ctx.Member.Username} will be joining you server as a 'patient'");
                     
 
-                    bool userInChannel = false;
-                    int i = 0;
-
-
-                    try
-                    {
-                        while (userInChannel == false || i < 300000)
-                        {
-                            var users = await acceptedUser.Guild.GetAllMembersAsync();
-                            var use = users.FirstOrDefault(x => x.Id == ctx.Member.Id);
-                            if (use != null)
-                            {
-                                var patient = acceptedUser.Guild.Roles.FirstOrDefault(x => x.Value.Name == "Patient").Value;
-                                await use.GrantRoleAsync(patient, "New Patient");
-                                userInChannel = true;
-                            }
-                            i++;
-                        }
-                    } catch(Exception e)
-                    {
-                        Console.WriteLine(e);
-                    }
+                    // Disabled: rescue polling loop was not working as intended and
+                    // hammered GetAllMembersAsync (Discord rate limits).
+                    // bool userInChannel = false;
+                    // int i = 0;
+                    //
+                    // try
+                    // {
+                    //     while (userInChannel == false || i < 300000)
+                    //     {
+                    //         var users = await acceptedUser.Guild.GetAllMembersAsync();
+                    //         var use = users.FirstOrDefault(x => x.Id == ctx.Member.Id);
+                    //         if (use != null)
+                    //         {
+                    //             var patient = acceptedUser.Guild.Roles.FirstOrDefault(x => x.Value.Name == "Patient").Value;
+                    //             await use.GrantRoleAsync(patient, "New Patient");
+                    //             userInChannel = true;
+                    //         }
+                    //         i++;
+                    //     }
+                    // } catch(Exception e)
+                    // {
+                    //     Console.WriteLine(e);
+                    // }
                 }
                 else
                 {
@@ -974,6 +979,7 @@ namespace multicorp_bot
                 Console.WriteLine("Well shit, that didn't work");
             }
         }
+        */
 
         [Command("updateId")]
         public Task UpdateDiscordid(CommandContext ctx)
