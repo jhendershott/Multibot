@@ -15,6 +15,9 @@ namespace multicorp_bot {
         
        static async Task Main (string[] args) {
             string token = Environment.GetEnvironmentVariable("BOTTOKEN");
+            if (string.IsNullOrWhiteSpace(token))
+                throw new InvalidOperationException("BOTTOKEN is missing or empty.");
+
             discord = new DiscordClient(new DiscordConfiguration()
             {
                 Token = token,
@@ -31,8 +34,8 @@ namespace multicorp_bot {
 
             discord.ComponentInteractionCreated += async (s, e) =>
             {
-                new ComponentInteractions(s, e).Parse();
-                await e.Interaction.CreateResponseAsync(InteractionResponseType.Pong);
+                await e.Interaction.CreateResponseAsync(InteractionResponseType.DeferredMessageUpdate);
+                await new ComponentInteractions(s, e).ParseAsync();
             };
 
             var commands = discord.UseCommandsNext(new CommandsNextConfiguration()
