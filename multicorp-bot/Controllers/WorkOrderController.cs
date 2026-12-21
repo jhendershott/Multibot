@@ -307,7 +307,7 @@ namespace multicorp_bot.Controllers
                     {
                         new FactionController().AddFactionFavor(order.OrgId, order.FactionId.GetValueOrDefault());
                     }
-                    await ctx.RespondAsync($"Great job you have completed the Work Order {type}");
+                    await ctx.RespondAsync($"Great job you have completed the Work Order: {order}");
                     CalcXpForCompletion(order);     
                 }
 
