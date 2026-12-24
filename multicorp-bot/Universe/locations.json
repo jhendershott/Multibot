@@ -70,6 +70,34 @@
           ],
           "aliases": [
             "Stanton I"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "owner",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ]
+            },
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "hurston-security",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -80,6 +108,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "hurston-security",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -90,6 +138,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "hurston-security",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -100,6 +168,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "hurston-security",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -110,6 +198,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "hurston-security",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -125,7 +233,35 @@
           "aliases": [
             "Stanton II"
           ],
-          "notes": "Gas giant: use Orison or orbital destinations; no ground landing."
+          "notes": "Gas giant: use Orison or orbital destinations; no ground landing.",
+          "factionAffiliations": [
+            {
+              "factionId": "crusader-industries",
+              "relationship": "owner",
+              "confidence": "documented",
+              "sourceIds": [
+                "crusader"
+              ]
+            },
+            {
+              "factionId": "crusader-industries",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "crusader"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "crusader-security",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "crusader"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
+          ]
         },
         {
           "id": "stanton-crusader-cellin",
@@ -135,6 +271,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "crusader-industries",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "crusader"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "crusader-security",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "crusader"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -145,6 +301,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "crusader-industries",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "crusader"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "crusader-security",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "crusader"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -155,6 +331,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "crusader-industries",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "crusader"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "crusader-security",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "crusader"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -169,6 +365,34 @@
           ],
           "aliases": [
             "Stanton III"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "arccorp",
+              "relationship": "owner",
+              "confidence": "documented",
+              "sourceIds": [
+                "arc"
+              ]
+            },
+            {
+              "factionId": "arccorp",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "arc"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "arccorp",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "arc"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -179,6 +403,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "arccorp",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "arc"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "arccorp",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "arc"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -189,6 +433,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "arccorp",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "arc"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "arccorp",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "arc"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -203,6 +467,34 @@
           ],
           "aliases": [
             "Stanton IV"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "microtech",
+              "relationship": "owner",
+              "confidence": "documented",
+              "sourceIds": [
+                "micro"
+              ]
+            },
+            {
+              "factionId": "microtech",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "micro"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "mt-protection-services",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "micro"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -213,6 +505,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "microtech",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "micro"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "mt-protection-services",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "micro"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -223,6 +535,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "microtech",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "micro"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "mt-protection-services",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "micro"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -233,6 +565,26 @@
           "status": "documented",
           "sourceIds": [
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "microtech",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "micro"
+              ],
+              "notes": "Regional jurisdiction; local site control may differ."
+            },
+            {
+              "factionId": "mt-protection-services",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "micro"
+              ],
+              "notes": "Regional security context, not an assertion of local NPC presence."
+            }
           ]
         },
         {
@@ -243,6 +595,34 @@
           "status": "documented",
           "sourceIds": [
             "rsi"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "owner",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurston",
+                "hurSecurity"
+              ]
+            },
+            {
+              "factionId": "hurston-security",
+              "relationship": "security",
+              "confidence": "documented",
+              "sourceIds": [
+                "hurSecurity"
+              ]
+            },
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Listed headquarters is in Lorville; no physical interactable headquarters verified."
+            }
           ]
         },
         {
@@ -253,6 +633,17 @@
           "status": "documented",
           "sourceIds": [
             "rsi"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "crusader-industries",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "crusader",
+                "rsi"
+              ]
+            }
           ]
         },
         {
@@ -266,6 +657,16 @@
           ],
           "aliases": [
             "Area 18"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "arccorp",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "arcPlanet"
+              ]
+            }
           ]
         },
         {
@@ -276,6 +677,17 @@
           "status": "documented",
           "sourceIds": [
             "rsi"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "microtech",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "micro",
+                "tressler"
+              ]
+            }
           ]
         },
         {
@@ -287,6 +699,16 @@
           "sourceIds": [
             "citizenStanton",
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "owner",
+              "confidence": "documented",
+              "sourceIds": [
+                "everus"
+              ]
+            }
           ]
         },
         {
@@ -298,6 +720,16 @@
           "sourceIds": [
             "citizenStanton",
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "owner",
+              "confidence": "documented",
+              "sourceIds": [
+                "seraphim"
+              ]
+            }
           ]
         },
         {
@@ -309,7 +741,8 @@
           "sourceIds": [
             "citizenStanton",
             "stanton"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-port-tressler",
@@ -320,6 +753,16 @@
           "sourceIds": [
             "citizenStanton",
             "stanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "microtech",
+              "relationship": "owner",
+              "confidence": "documented",
+              "sourceIds": [
+                "tressler"
+              ]
+            }
           ]
         },
         {
@@ -335,7 +778,19 @@
             "GrimHEX",
             "Green Imperial Housing Exchange"
           ],
-          "notes": "Asteroid station in Yela's ring; not a surface settlement."
+          "notes": "Asteroid station in Yela's ring; not a surface settlement.",
+          "factionAffiliations": [
+            {
+              "factionId": "nine-tails",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "nine",
+                "grim"
+              ],
+              "notes": "HQ documented; not proof of sole control or live hostility."
+            }
+          ]
         },
         {
           "id": "stanton-hurston-hur-l1-green-glade-station",
@@ -351,7 +806,18 @@
             "HUR-L1",
             "Green Glade Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-hurston-hur-l2-faithful-dream-station",
@@ -367,7 +833,18 @@
             "HUR-L2",
             "Faithful Dream Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-hurston-hur-l3-thundering-express-station",
@@ -383,7 +860,18 @@
             "HUR-L3",
             "Thundering Express Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-hurston-hur-l4-melodic-fields-station",
@@ -399,7 +887,18 @@
             "HUR-L4",
             "Melodic Fields Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-hurston-hur-l5-high-course-station",
@@ -415,7 +914,18 @@
             "HUR-L5",
             "High Course Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-crusader-cru-l1-ambitious-dream-station",
@@ -431,7 +941,18 @@
             "CRU-L1",
             "Ambitious Dream Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-crusader-cru-l4-shallow-fields-station",
@@ -447,7 +968,18 @@
             "CRU-L4",
             "Shallow Fields Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-crusader-cru-l5-beautiful-glen-station",
@@ -463,7 +995,18 @@
             "CRU-L5",
             "Beautiful Glen Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-arccorp-arc-l1-wide-forest-station",
@@ -479,7 +1022,18 @@
             "ARC-L1",
             "Wide Forest Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-arccorp-arc-l2-lively-pathway-station",
@@ -495,7 +1049,18 @@
             "ARC-L2",
             "Lively Pathway Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-arccorp-arc-l3-modern-express-station",
@@ -511,7 +1076,18 @@
             "ARC-L3",
             "Modern Express Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-arccorp-arc-l4-faint-glen-station",
@@ -527,7 +1103,18 @@
             "ARC-L4",
             "Faint Glen Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-arccorp-arc-l5-yellow-core-station",
@@ -543,7 +1130,18 @@
             "ARC-L5",
             "Yellow Core Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-microtech-mic-l1-shallow-frontier-station",
@@ -559,7 +1157,18 @@
             "MIC-L1",
             "Shallow Frontier Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-microtech-mic-l2-long-forest-station",
@@ -575,7 +1184,18 @@
             "MIC-L2",
             "Long Forest Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-microtech-mic-l3-endless-odyssey-station",
@@ -591,7 +1211,18 @@
             "MIC-L3",
             "Endless Odyssey Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-microtech-mic-l4-red-crossroads-station",
@@ -607,7 +1238,18 @@
             "MIC-L4",
             "Red Crossroads Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-microtech-mic-l5-modern-icarus-station",
@@ -623,7 +1265,18 @@
             "MIC-L5",
             "Modern Icarus Station"
           ],
-          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+          "notes": "Lagrange-point rest stop, not in low planetary orbit.",
+          "factionAffiliations": [
+            {
+              "factionId": "rest-relax",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "stanton",
+                "rest"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-pyro-gateway",
@@ -635,7 +1288,8 @@
             "stanton",
             "citizenStanton"
           ],
-          "notes": "Terra Gateway station is not a route to playable Terra."
+          "notes": "Terra Gateway station is not a route to playable Terra.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-nyx-gateway",
@@ -647,7 +1301,8 @@
             "stanton",
             "citizenStanton"
           ],
-          "notes": "Terra Gateway station is not a route to playable Terra."
+          "notes": "Terra Gateway station is not a route to playable Terra.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-terra-gateway",
@@ -659,7 +1314,8 @@
             "stanton",
             "citizenStanton"
           ],
-          "notes": "Terra Gateway station is not a route to playable Terra."
+          "notes": "Terra Gateway station is not a route to playable Terra.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-wikelo-emporium-dasi-station",
@@ -671,7 +1327,8 @@
             "stanton",
             "citizenStanton"
           ],
-          "notes": "Special barter locations; check current requirements."
+          "notes": "Special barter locations; check current requirements.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-wikelo-emporium-kinga-station",
@@ -683,7 +1340,8 @@
             "stanton",
             "citizenStanton"
           ],
-          "notes": "Special barter locations; check current requirements."
+          "notes": "Special barter locations; check current requirements.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-wikelo-emporium-selo-station",
@@ -695,7 +1353,8 @@
             "stanton",
             "citizenStanton"
           ],
-          "notes": "Special barter locations; check current requirements."
+          "notes": "Special barter locations; check current requirements.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-crusader-port-olisar",
@@ -708,7 +1367,8 @@
             "stanton",
             "olisar"
           ],
-          "notes": "Replaced by Seraphim Station; never use as a current destination."
+          "notes": "Replaced by Seraphim Station; never use as a current destination.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-ins-jericho",
@@ -719,7 +1379,8 @@
           "sourceIds": [
             "stanton"
           ],
-          "notes": "Military/event site; do not assume public docking or services."
+          "notes": "Military/event site; do not assume public docking or services.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-cellin-security-post-kareah",
@@ -730,7 +1391,8 @@
           "sourceIds": [
             "cellin"
           ],
-          "notes": "Security facility; not an ordinary public rest stop."
+          "notes": "Security facility; not an ordinary public rest stop.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-daymar-covalex-hub-gundo",
@@ -741,7 +1403,8 @@
           "sourceIds": [
             "daymar"
           ],
-          "notes": "Derelict site; not a normal cargo or service station."
+          "notes": "Derelict site; not a normal cargo or service station.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdms-edmond",
@@ -752,6 +1415,16 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -763,6 +1436,16 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -774,6 +1457,16 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -785,6 +1478,16 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -796,6 +1499,16 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -807,6 +1520,16 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -818,7 +1541,8 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-weeping-cove",
@@ -829,7 +1553,8 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-finns-folly",
@@ -840,7 +1565,8 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-zephyr",
@@ -851,7 +1577,8 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-makers-point",
@@ -862,7 +1589,8 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-rappel",
@@ -873,7 +1601,8 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-pickers-field",
@@ -884,7 +1613,8 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-ludlow",
@@ -895,7 +1625,8 @@
           "sourceIds": [
             "hur",
             "citizenStanton"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-covalex-distribution-centre-s1dc06",
@@ -906,7 +1637,18 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Check contract, security and interior access."
+          "notes": "Check contract, security and interior access.",
+          "factionAffiliations": [
+            {
+              "factionId": "covalex-shipping",
+              "relationship": "owner",
+              "confidence": "documented",
+              "sourceIds": [
+                "covalex"
+              ],
+              "notes": "Named distribution facility; live access may vary."
+            }
+          ]
         },
         {
           "id": "stanton-hurston-dupree-industrial-manufacturing-facility",
@@ -917,7 +1659,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Check contract, security and interior access."
+          "notes": "Check contract, security and interior access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-greycat-stanton-i-production-complex-b",
@@ -928,7 +1671,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Check contract, security and interior access."
+          "notes": "Check contract, security and interior access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdpc-cassillo",
@@ -939,7 +1683,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Check contract, security and interior access."
+          "notes": "Check contract, security and interior access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdpc-farnesway",
@@ -950,7 +1695,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Check contract, security and interior access."
+          "notes": "Check contract, security and interior access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-sakura-sun-magnolia-workcenter",
@@ -961,7 +1707,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Check contract, security and interior access."
+          "notes": "Check contract, security and interior access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-reclamation-disposal-orinth",
@@ -977,7 +1724,8 @@
             "Orinth",
             "Hurston Reclamation"
           ],
-          "notes": "Salvage yard, not an orbital station."
+          "notes": "Salvage yard, not an orbital station.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-adlai",
@@ -988,7 +1736,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-barnabas",
@@ -999,7 +1748,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-breckinridge",
@@ -1010,7 +1760,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-colfax",
@@ -1021,7 +1772,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-damaris",
@@ -1032,7 +1784,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-elbridge",
@@ -1043,7 +1796,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-hendricks",
@@ -1054,7 +1808,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-hiram",
@@ -1065,7 +1820,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-hobart",
@@ -1076,7 +1832,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-ishmael",
@@ -1087,7 +1844,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-millerand",
@@ -1098,7 +1856,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-rufus",
@@ -1109,7 +1868,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-sherman",
@@ -1120,7 +1880,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-tamar",
@@ -1131,7 +1892,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-tompkins",
@@ -1142,7 +1904,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-hurston-hdsf-zacharias",
@@ -1153,7 +1916,8 @@
           "sourceIds": [
             "hur"
           ],
-          "notes": "Security/underground facility; rely on active contract and access."
+          "notes": "Security/underground facility; rely on active contract and access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-arial-hdms-bezdek",
@@ -1164,6 +1928,16 @@
           "sourceIds": [
             "arial",
             "wikiAdmin"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -1175,6 +1949,16 @@
           "sourceIds": [
             "arial",
             "wikiAdmin"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -1186,6 +1970,16 @@
           "sourceIds": [
             "aberdeen",
             "wikiAdmin"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -1197,6 +1991,16 @@
           "sourceIds": [
             "aberdeen",
             "wikiAdmin"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -1208,6 +2012,16 @@
           "sourceIds": [
             "magda",
             "wikiAdmin"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -1219,6 +2033,16 @@
           "sourceIds": [
             "magda",
             "wikiAdmin"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -1230,6 +2054,16 @@
           "sourceIds": [
             "ita",
             "wikiAdmin"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -1241,6 +2075,16 @@
           "sourceIds": [
             "ita",
             "wikiAdmin"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "hurston-dynamics",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "hdms"
+              ]
+            }
           ]
         },
         {
@@ -1255,7 +2099,17 @@
           "aliases": [
             "Klescher"
           ],
-          "notes": "Prison gameplay; not a normal public meeting location."
+          "notes": "Prison gameplay; not a normal public meeting location.",
+          "factionAffiliations": [
+            {
+              "factionId": "klescher",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "klescher"
+              ]
+            }
+          ]
         },
         {
           "id": "stanton-cellin-terra-mills-hydrofarm",
@@ -1265,7 +2119,8 @@
           "status": "documented",
           "sourceIds": [
             "cellin"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-cellin-hickes-research-outpost",
@@ -1275,7 +2130,8 @@
           "status": "documented",
           "sourceIds": [
             "cellin"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-cellin-tram-myers-mining",
@@ -1285,7 +2141,8 @@
           "status": "documented",
           "sourceIds": [
             "cellin"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-cellin-gallete-family-farms",
@@ -1295,7 +2152,8 @@
           "status": "documented",
           "sourceIds": [
             "cellin"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-daymar-arccorp-mining-area-141",
@@ -1305,6 +2163,17 @@
           "status": "documented",
           "sourceIds": [
             "daymar"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "arccorp",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "daymar"
+              ],
+              "notes": "Named corporate mining site."
+            }
           ]
         },
         {
@@ -1315,6 +2184,17 @@
           "status": "documented",
           "sourceIds": [
             "daymar"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "shubin-interstellar",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "daymar"
+              ],
+              "notes": "Named corporate mining site; current operator and access not independently verified."
+            }
           ]
         },
         {
@@ -1325,7 +2205,8 @@
           "status": "documented",
           "sourceIds": [
             "daymar"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-daymar-kudre-ore",
@@ -1335,7 +2216,8 @@
           "status": "documented",
           "sourceIds": [
             "daymar"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-daymar-brios-breaker-yard",
@@ -1345,7 +2227,8 @@
           "status": "documented",
           "sourceIds": [
             "daymar"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-daymar-nuen-waste-management",
@@ -1356,7 +2239,8 @@
           "sourceIds": [
             "daymar"
           ],
-          "notes": "Restricted or event/mission location."
+          "notes": "Restricted or event/mission location.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-daymar-jumptown",
@@ -1367,7 +2251,8 @@
           "sourceIds": [
             "daymar"
           ],
-          "notes": "Restricted or event/mission location."
+          "notes": "Restricted or event/mission location.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-daymar-whistlers-crypt",
@@ -1381,7 +2266,8 @@
           "aliases": [
             "Whistlers Crypt"
           ],
-          "notes": "Unmarked; use a current mission marker or player-confirmed route."
+          "notes": "Unmarked; use a current mission marker or player-confirmed route.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-yela-arccorp-mining-area-157",
@@ -1391,6 +2277,17 @@
           "status": "documented",
           "sourceIds": [
             "yela"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "arccorp",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "yela"
+              ],
+              "notes": "Named corporate mining site."
+            }
           ]
         },
         {
@@ -1401,7 +2298,8 @@
           "status": "documented",
           "sourceIds": [
             "yela"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-yela-benson-mining-outpost",
@@ -1411,7 +2309,8 @@
           "status": "documented",
           "sourceIds": [
             "yela"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-lyria-humboldt-mines",
@@ -1421,7 +2320,8 @@
           "status": "documented",
           "sourceIds": [
             "lyria"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-lyria-loveridge-mineral-reserve",
@@ -1431,7 +2331,8 @@
           "status": "documented",
           "sourceIds": [
             "lyria"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-lyria-shubin-mining-facility-sal-2",
@@ -1441,6 +2342,17 @@
           "status": "documented",
           "sourceIds": [
             "lyria"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "shubin-interstellar",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "lyria"
+              ],
+              "notes": "Named corporate mining site; current operator and access not independently verified."
+            }
           ]
         },
         {
@@ -1451,6 +2363,17 @@
           "status": "documented",
           "sourceIds": [
             "lyria"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "shubin-interstellar",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "lyria"
+              ],
+              "notes": "Named corporate mining site; current operator and access not independently verified."
+            }
           ]
         },
         {
@@ -1462,7 +2385,8 @@
           "sourceIds": [
             "lyria"
           ],
-          "notes": "May be hostile or unmarked."
+          "notes": "May be hostile or unmarked.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-lyria-elsewhere",
@@ -1473,7 +2397,8 @@
           "sourceIds": [
             "lyria"
           ],
-          "notes": "May be hostile or unmarked."
+          "notes": "May be hostile or unmarked.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-lyria-teddys-playhouse",
@@ -1484,7 +2409,8 @@
           "sourceIds": [
             "lyria"
           ],
-          "notes": "May be hostile or unmarked."
+          "notes": "May be hostile or unmarked.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-lyria-the-orphanage",
@@ -1495,7 +2421,8 @@
           "sourceIds": [
             "lyria"
           ],
-          "notes": "May be hostile or unmarked."
+          "notes": "May be hostile or unmarked.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-lyria-the-pit",
@@ -1506,7 +2433,8 @@
           "sourceIds": [
             "lyria"
           ],
-          "notes": "May be hostile or unmarked."
+          "notes": "May be hostile or unmarked.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-lyria-wheelers",
@@ -1517,7 +2445,8 @@
           "sourceIds": [
             "lyria"
           ],
-          "notes": "May be hostile or unmarked."
+          "notes": "May be hostile or unmarked.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-arccorp-paradise-cove",
@@ -1529,7 +2458,8 @@
             "lyria",
             "wala"
           ],
-          "notes": "Wiki pages conflict between Lyria and Wala; do not assign until confirmed."
+          "notes": "Wiki pages conflict between Lyria and Wala; do not assign until confirmed.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-wala-shady-glen-farms",
@@ -1539,7 +2469,8 @@
           "status": "documented",
           "sourceIds": [
             "wala"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-wala-arccorp-mining-area-045",
@@ -1549,6 +2480,17 @@
           "status": "documented",
           "sourceIds": [
             "wala"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "arccorp",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "wala"
+              ],
+              "notes": "Named corporate mining site."
+            }
           ]
         },
         {
@@ -1559,6 +2501,17 @@
           "status": "documented",
           "sourceIds": [
             "wala"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "arccorp",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "wala"
+              ],
+              "notes": "Named corporate mining site."
+            }
           ]
         },
         {
@@ -1569,6 +2522,17 @@
           "status": "documented",
           "sourceIds": [
             "wala"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "arccorp",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "wala"
+              ],
+              "notes": "Named corporate mining site."
+            }
           ]
         },
         {
@@ -1579,6 +2543,17 @@
           "status": "documented",
           "sourceIds": [
             "wala"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "arccorp",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "wala"
+              ],
+              "notes": "Named corporate mining site."
+            }
           ]
         },
         {
@@ -1589,7 +2564,8 @@
           "status": "documented",
           "sourceIds": [
             "wala"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-wala-lost-and-found",
@@ -1600,7 +2576,8 @@
           "sourceIds": [
             "wala"
           ],
-          "notes": "Verify access."
+          "notes": "Verify access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-wala-good-times-temple",
@@ -1611,7 +2588,8 @@
           "sourceIds": [
             "wala"
           ],
-          "notes": "Verify access."
+          "notes": "Verify access.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-shubin-mining-facility-sm0-10",
@@ -1621,6 +2599,17 @@
           "status": "documented",
           "sourceIds": [
             "mt"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "shubin-interstellar",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "mt"
+              ],
+              "notes": "Named corporate mining site; current operator and access not independently verified."
+            }
           ]
         },
         {
@@ -1631,6 +2620,17 @@
           "status": "documented",
           "sourceIds": [
             "mt"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "shubin-interstellar",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "mt"
+              ],
+              "notes": "Named corporate mining site; current operator and access not independently verified."
+            }
           ]
         },
         {
@@ -1641,6 +2641,17 @@
           "status": "documented",
           "sourceIds": [
             "mt"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "shubin-interstellar",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "mt"
+              ],
+              "notes": "Named corporate mining site; current operator and access not independently verified."
+            }
           ]
         },
         {
@@ -1651,6 +2662,17 @@
           "status": "documented",
           "sourceIds": [
             "mt"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "shubin-interstellar",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "mt"
+              ],
+              "notes": "Named corporate mining site; current operator and access not independently verified."
+            }
           ]
         },
         {
@@ -1661,6 +2683,17 @@
           "status": "documented",
           "sourceIds": [
             "mt"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rayari",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "mt"
+              ],
+              "notes": "Named research site; current access unverified."
+            }
           ]
         },
         {
@@ -1673,7 +2706,8 @@
             "mt",
             "citizenStanton"
           ],
-          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-astors-clearing",
@@ -1685,7 +2719,8 @@
             "mt",
             "citizenStanton"
           ],
-          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-bloodshot-ridge",
@@ -1697,7 +2732,8 @@
             "mt",
             "citizenStanton"
           ],
-          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-frostbite",
@@ -1709,7 +2745,8 @@
             "mt",
             "citizenStanton"
           ],
-          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-harpers-point",
@@ -1721,7 +2758,8 @@
             "mt",
             "citizenStanton"
           ],
-          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-moreland-hills",
@@ -1733,7 +2771,8 @@
             "mt",
             "citizenStanton"
           ],
-          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-razors-edge",
@@ -1745,7 +2784,8 @@
             "mt",
             "citizenStanton"
           ],
-          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-ghost-hollow",
@@ -1757,7 +2797,8 @@
             "mt",
             "citizenStanton"
           ],
-          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-covalex-distribution-centre-s4dc05",
@@ -1768,7 +2809,18 @@
           "sourceIds": [
             "mt"
           ],
-          "notes": "Check contract/access; don't assume public interior."
+          "notes": "Check contract/access; don't assume public interior.",
+          "factionAffiliations": [
+            {
+              "factionId": "covalex-shipping",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "mt"
+              ],
+              "notes": "Named distribution facility; live access may vary."
+            }
+          ]
         },
         {
           "id": "stanton-microtech-cry-astro-processing-plant-19-02",
@@ -1779,7 +2831,8 @@
           "sourceIds": [
             "mt"
           ],
-          "notes": "Check contract/access; don't assume public interior."
+          "notes": "Check contract/access; don't assume public interior.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-cry-astro-processing-plant-34-12",
@@ -1790,7 +2843,8 @@
           "sourceIds": [
             "mt"
           ],
-          "notes": "Check contract/access; don't assume public interior."
+          "notes": "Check contract/access; don't assume public interior.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-greycat-stanton-iv-production-complex-a",
@@ -1801,7 +2855,8 @@
           "sourceIds": [
             "mt"
           ],
-          "notes": "Check contract/access; don't assume public interior."
+          "notes": "Check contract/access; don't assume public interior.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-microtech-logistics-depot-s4ld01",
@@ -1812,7 +2867,8 @@
           "sourceIds": [
             "mt"
           ],
-          "notes": "Check contract/access; don't assume public interior."
+          "notes": "Check contract/access; don't assume public interior.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-microtech-logistics-depot-s4ld13",
@@ -1823,7 +2879,8 @@
           "sourceIds": [
             "mt"
           ],
-          "notes": "Check contract/access; don't assume public interior."
+          "notes": "Check contract/access; don't assume public interior.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-sakura-sun-goldenrod-workcenter",
@@ -1834,7 +2891,8 @@
           "sourceIds": [
             "mt"
           ],
-          "notes": "Check contract/access; don't assume public interior."
+          "notes": "Check contract/access; don't assume public interior.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-outpost-54",
@@ -1845,7 +2903,8 @@
           "sourceIds": [
             "mt"
           ],
-          "notes": "Unmarked stash location; use current mission or player-confirmed directions."
+          "notes": "Unmarked stash location; use current mission or player-confirmed directions.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-microtech-the-necropolis",
@@ -1856,7 +2915,8 @@
           "sourceIds": [
             "mt"
           ],
-          "notes": "Unmarked stash location; use current mission or player-confirmed directions."
+          "notes": "Unmarked stash location; use current mission or player-confirmed directions.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-calliope-shubin-mining-facility-smca-6",
@@ -1866,6 +2926,17 @@
           "status": "documented",
           "sourceIds": [
             "calliope"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "shubin-interstellar",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "calliope"
+              ],
+              "notes": "Named corporate mining site; current operator and access not independently verified."
+            }
           ]
         },
         {
@@ -1876,6 +2947,17 @@
           "status": "documented",
           "sourceIds": [
             "calliope"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "shubin-interstellar",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "calliope"
+              ],
+              "notes": "Named corporate mining site; current operator and access not independently verified."
+            }
           ]
         },
         {
@@ -1886,6 +2968,17 @@
           "status": "documented",
           "sourceIds": [
             "calliope"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rayari",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "calliope"
+              ],
+              "notes": "Named research site; current access unverified."
+            }
           ]
         },
         {
@@ -1896,6 +2989,17 @@
           "status": "documented",
           "sourceIds": [
             "calliope"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rayari",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "calliope"
+              ],
+              "notes": "Named research site; current access unverified."
+            }
           ]
         },
         {
@@ -1907,7 +3011,8 @@
           "sourceIds": [
             "calliope"
           ],
-          "notes": "Unmarked location; verify route."
+          "notes": "Unmarked location; verify route.",
+          "factionAffiliations": []
         },
         {
           "id": "stanton-clio-rayari-cantwell-research-outpost",
@@ -1917,6 +3022,17 @@
           "status": "documented",
           "sourceIds": [
             "clio"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rayari",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "clio"
+              ],
+              "notes": "Named research site; current access unverified."
+            }
           ]
         },
         {
@@ -1927,6 +3043,17 @@
           "status": "documented",
           "sourceIds": [
             "clio"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rayari",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "clio"
+              ],
+              "notes": "Named research site; current access unverified."
+            }
           ]
         },
         {
@@ -1938,7 +3065,8 @@
           "sourceIds": [
             "euterpe",
             "wikiAdmin"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "stanton-euterpe-devlin-scrap-salvage",
@@ -1948,7 +3076,8 @@
           "status": "documented",
           "sourceIds": [
             "euterpe"
-          ]
+          ],
+          "factionAffiliations": []
         }
       ]
     },
@@ -1968,7 +3097,8 @@
           ],
           "aliases": [
             "Pyro 1"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-monox",
@@ -1982,7 +3112,8 @@
           ],
           "aliases": [
             "Pyro II"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-bloom",
@@ -1996,7 +3127,8 @@
           ],
           "aliases": [
             "Pyro III"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-iv",
@@ -2010,7 +3142,8 @@
           ],
           "aliases": [
             "Pyro 4"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-v",
@@ -2025,7 +3158,8 @@
           "aliases": [
             "Pyro 5"
           ],
-          "notes": "Gas giant; use moons and orbital stations, not a ground landing."
+          "notes": "Gas giant; use moons and orbital stations, not a ground landing.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-terminus",
@@ -2039,7 +3173,8 @@
           ],
           "aliases": [
             "Pyro VI"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-v-ignis",
@@ -2053,7 +3188,8 @@
           ],
           "aliases": [
             "Pyro 5a"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-v-vatra",
@@ -2067,7 +3203,8 @@
           ],
           "aliases": [
             "Pyro 5b"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-v-adir",
@@ -2081,7 +3218,8 @@
           ],
           "aliases": [
             "Pyro 5c"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-v-fairo",
@@ -2095,7 +3233,8 @@
           ],
           "aliases": [
             "Pyro 5d"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-v-fuego",
@@ -2109,7 +3248,8 @@
           ],
           "aliases": [
             "Pyro 5e"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-v-vuur",
@@ -2123,7 +3263,8 @@
           ],
           "aliases": [
             "Pyro 5f"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-monox-checkmate-station",
@@ -2136,6 +3277,17 @@
           ],
           "aliases": [
             "Checkmate"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rough-ready",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "rr"
+              ],
+              "notes": "Lore station controller; gameplay jurisdiction may differ."
+            }
           ]
         },
         {
@@ -2146,6 +3298,17 @@
           "status": "documented",
           "sourceIds": [
             "pyro"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rough-ready",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "rr"
+              ],
+              "notes": "Lore station controller; gameplay jurisdiction may differ."
+            }
           ]
         },
         {
@@ -2156,6 +3319,17 @@
           "status": "documented",
           "sourceIds": [
             "pyro"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rough-ready",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "rr"
+              ],
+              "notes": "Lore station controller; gameplay jurisdiction may differ."
+            }
           ]
         },
         {
@@ -2166,6 +3340,17 @@
           "status": "documented",
           "sourceIds": [
             "pyro"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "pyro"
+              ],
+              "notes": "Listed station controller; current jurisdiction and services may differ."
+            }
           ]
         },
         {
@@ -2176,6 +3361,17 @@
           "status": "documented",
           "sourceIds": [
             "pyro"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rough-ready",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "rr"
+              ],
+              "notes": "Lore station controller; gameplay jurisdiction may differ."
+            }
           ]
         },
         {
@@ -2186,6 +3382,17 @@
           "status": "documented",
           "sourceIds": [
             "pyro"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rough-ready",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "rr"
+              ],
+              "notes": "Lore station controller; gameplay jurisdiction may differ."
+            }
           ]
         },
         {
@@ -2196,6 +3403,17 @@
           "status": "documented",
           "sourceIds": [
             "pyro"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "pyro"
+              ],
+              "notes": "Listed station controller; current jurisdiction and services may differ."
+            }
           ]
         },
         {
@@ -2206,6 +3424,27 @@
           "status": "documented",
           "sourceIds": [
             "pyro"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "xenothreat",
+              "relationship": "historical",
+              "confidence": "historical",
+              "sourceIds": [
+                "xt",
+                "pyro"
+              ],
+              "notes": "Lore records XenoThreat control; 5.0 gameplay jurisdiction not verified."
+            },
+            {
+              "factionId": "headhunters",
+              "relationship": "historical",
+              "confidence": "historical",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Earlier historical controller, not current claim."
+            }
           ]
         },
         {
@@ -2216,6 +3455,17 @@
           "status": "documented",
           "sourceIds": [
             "pyro"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rough-ready",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "rr"
+              ],
+              "notes": "Lore station controller; gameplay jurisdiction may differ."
+            }
           ]
         },
         {
@@ -2226,6 +3476,18 @@
           "status": "documented",
           "sourceIds": [
             "pyro"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "rough-ready",
+              "relationship": "controller",
+              "confidence": "unverified",
+              "sourceIds": [
+                "pyro",
+                "rr"
+              ],
+              "notes": "System wiki lists this station, faction territory page omits it; verify."
+            }
           ]
         },
         {
@@ -2236,6 +3498,17 @@
           "status": "documented",
           "sourceIds": [
             "pyro"
+          ],
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "pyro"
+              ],
+              "notes": "Listed station controller; current jurisdiction and services may differ."
+            }
           ]
         },
         {
@@ -2247,7 +3520,8 @@
           "sourceIds": [
             "pyro",
             "citizenPyro"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-nyx-gateway",
@@ -2258,7 +3532,8 @@
           "sourceIds": [
             "pyro",
             "citizenPyro"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-i-pyam-farstat-1-3",
@@ -2269,7 +3544,8 @@
           "sourceIds": [
             "pyro"
           ],
-          "notes": "Abandoned site; do not assume public landing services."
+          "notes": "Abandoned site; do not assume public landing services.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-bloom-pyam-supvisr-3-4",
@@ -2280,7 +3556,8 @@
           "sourceIds": [
             "pyro"
           ],
-          "notes": "Abandoned site; do not assume public landing services."
+          "notes": "Abandoned site; do not assume public landing services.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-bloom-pyam-farstat-3-5",
@@ -2291,7 +3568,8 @@
           "sourceIds": [
             "pyro"
           ],
-          "notes": "Abandoned site; do not assume public landing services."
+          "notes": "Abandoned site; do not assume public landing services.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-v-pyam-farstat-5-1",
@@ -2302,7 +3580,8 @@
           "sourceIds": [
             "pyro"
           ],
-          "notes": "Abandoned site; do not assume public landing services."
+          "notes": "Abandoned site; do not assume public landing services.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-v-pyam-farstat-5-3",
@@ -2313,7 +3592,8 @@
           "sourceIds": [
             "pyro"
           ],
-          "notes": "Abandoned site; do not assume public landing services."
+          "notes": "Abandoned site; do not assume public landing services.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-terminus-pyam-farstat-6-2",
@@ -2324,7 +3604,8 @@
           "sourceIds": [
             "pyro"
           ],
-          "notes": "Abandoned site; do not assume public landing services."
+          "notes": "Abandoned site; do not assume public landing services.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyam-exhang-0-1",
@@ -2335,7 +3616,8 @@
           "sourceIds": [
             "pyro"
           ],
-          "notes": "Abandoned site; do not assume public landing services."
+          "notes": "Abandoned site; do not assume public landing services.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-i-rustville",
@@ -2347,7 +3629,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-pyro-i-stags-rut",
@@ -2359,7 +3652,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-i-gray-gardens-depot",
@@ -2371,7 +3665,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-monox-jacksons-swap",
@@ -2383,7 +3678,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Source-backed settlement affiliation, not LIVE NPC or access verification."
+            }
+          ]
         },
         {
           "id": "pyro-monox-last-ditch",
@@ -2395,7 +3701,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "xenothreat",
+              "relationship": "presence",
+              "confidence": "historical",
+              "sourceIds": [
+                "lastDitch"
+              ],
+              "notes": "Pyro preview survey; current occupation not verified."
+            }
+          ]
         },
         {
           "id": "pyro-monox-sunset-mesa",
@@ -2407,7 +3724,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Source-backed settlement affiliation, not LIVE NPC or access verification."
+            }
+          ]
         },
         {
           "id": "pyro-monox-yangs-place",
@@ -2419,7 +3747,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Source-backed settlement affiliation, not LIVE NPC or access verification."
+            }
+          ]
         },
         {
           "id": "pyro-monox-arid-reach",
@@ -2431,7 +3770,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-monox-ostlers-claim",
@@ -2443,7 +3793,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-monox-slowburn-depot",
@@ -2455,7 +3816,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-bloom-bueno-ravine",
@@ -2467,7 +3829,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Source-backed settlement affiliation, not LIVE NPC or access verification."
+            }
+          ]
         },
         {
           "id": "pyro-bloom-shadowfall",
@@ -2479,7 +3852,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "xenothreat",
+              "relationship": "presence",
+              "confidence": "historical",
+              "sourceIds": [
+                "shadowfall"
+              ],
+              "notes": "Pyro preview datamine; current occupation not verified."
+            }
+          ]
         },
         {
           "id": "pyro-bloom-shepherds-rest",
@@ -2491,7 +3875,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Source-backed settlement affiliation, not LIVE NPC or access verification."
+            }
+          ]
         },
         {
           "id": "pyro-bloom-the-golden-riviera",
@@ -2503,7 +3898,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-bloom-the-yard",
@@ -2515,7 +3921,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-bloom-carvers-ridge",
@@ -2527,7 +3944,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-bloom-frigid-knot",
@@ -2539,7 +3967,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Source-backed settlement affiliation, not LIVE NPC or access verification."
+            }
+          ]
         },
         {
           "id": "pyro-bloom-narenas-rest",
@@ -2551,7 +3990,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Source-backed settlement affiliation, not LIVE NPC or access verification."
+            }
+          ]
         },
         {
           "id": "pyro-bloom-windfall",
@@ -2563,7 +4013,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-bloom-prospect-depot",
@@ -2575,7 +4036,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-iv-chawlas-beach",
@@ -2587,7 +4049,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-iv-fallow-field",
@@ -2599,7 +4062,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-pyro-iv-goners-deal",
@@ -2611,7 +4085,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-pyro-iv-sacrens-plot",
@@ -2623,7 +4108,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-pyro-iv-dingers-depot",
@@ -2635,7 +4121,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-ignis-ashland",
@@ -2647,7 +4134,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-ignis-kabirs-post",
@@ -2659,7 +4157,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Source-backed settlement affiliation, not LIVE NPC or access verification."
+            }
+          ]
         },
         {
           "id": "pyro-adir-prophets-peak",
@@ -2671,7 +4180,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-vatra-seers-canyon",
@@ -2683,7 +4193,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-fairo-feo-canyon-depot",
@@ -2695,7 +4216,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-terminus-blackrock-exchange",
@@ -2707,7 +4229,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-terminus-bullocks-reach",
@@ -2719,7 +4242,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Source-backed settlement affiliation, not LIVE NPC or access verification."
+            }
+          ]
         },
         {
           "id": "pyro-terminus-canard-view",
@@ -2731,7 +4265,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "citizens-for-prosperity",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "cfp"
+              ],
+              "notes": "Source-backed settlement affiliation, not LIVE NPC or access verification."
+            }
+          ]
         },
         {
           "id": "pyro-terminus-kinder-plots",
@@ -2743,7 +4288,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-terminus-last-landings",
@@ -2755,7 +4311,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-terminus-rough-landing",
@@ -2767,7 +4334,18 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": [
+            {
+              "factionId": "headhunters",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "hh"
+              ],
+              "notes": "Listed territory; not a current access/hostility guarantee."
+            }
+          ]
         },
         {
           "id": "pyro-terminus-scarpers-turn",
@@ -2779,7 +4357,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-terminus-stonetree",
@@ -2791,7 +4370,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         },
         {
           "id": "pyro-terminus-watchers-depot",
@@ -2803,7 +4383,8 @@
             "citizenPyro",
             "codiga"
           ],
-          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival.",
+          "factionAffiliations": []
         }
       ]
     },
@@ -2825,7 +4406,8 @@
           "aliases": [
             "Nyx 1"
           ],
-          "notes": "Surface explorable; Guild Hall hubs are routable; regional contracts vary."
+          "notes": "Surface explorable; Guild Hall hubs are routable; regional contracts vary.",
+          "factionAffiliations": []
         },
         {
           "id": "nyx-nyx-ii",
@@ -2837,7 +4419,8 @@
             "nyx",
             "nyxFuture"
           ],
-          "notes": "Announced future content, not a verified playable surface in 5.0."
+          "notes": "Announced future content, not a verified playable surface in 5.0.",
+          "factionAffiliations": []
         },
         {
           "id": "nyx-nyx-iii",
@@ -2849,7 +4432,8 @@
             "nyx",
             "nyxFuture"
           ],
-          "notes": "Announced future content, not a verified playable surface in 5.0."
+          "notes": "Announced future content, not a verified playable surface in 5.0.",
+          "factionAffiliations": []
         },
         {
           "id": "nyx-glaciem-ring",
@@ -2860,7 +4444,8 @@
           "sourceIds": [
             "nyx"
           ],
-          "notes": "Contains Delamar."
+          "notes": "Contains Delamar.",
+          "factionAffiliations": []
         },
         {
           "id": "nyx-glaciem-ring-delamar",
@@ -2874,7 +4459,18 @@
           "aliases": [
             "Delemar"
           ],
-          "notes": "Not a planet."
+          "notes": "Not a planet.",
+          "factionAffiliations": [
+            {
+              "factionId": "peoples-alliance",
+              "relationship": "jurisdiction",
+              "confidence": "documented",
+              "sourceIds": [
+                "jurisdiction",
+                "pa"
+              ]
+            }
+          ]
         },
         {
           "id": "nyx-delamar-levski",
@@ -2886,7 +4482,19 @@
             "nyx",
             "nyxTrade"
           ],
-          "notes": "Landing zone on Delamar, in Nyx (not Stanton)."
+          "notes": "Landing zone on Delamar, in Nyx (not Stanton).",
+          "factionAffiliations": [
+            {
+              "factionId": "peoples-alliance",
+              "relationship": "controller",
+              "confidence": "documented",
+              "sourceIds": [
+                "pa",
+                "nyx"
+              ],
+              "notes": "Headquarters; not a blanket claim about all NPCs."
+            }
+          ]
         },
         {
           "id": "nyx-peoples-service-station-alpha",
@@ -2902,7 +4510,19 @@
             "PSS Alpha",
             "People's Alliance Alpha Station"
           ],
-          "notes": "Basic station services; check availability."
+          "notes": "Basic station services; check availability.",
+          "factionAffiliations": [
+            {
+              "factionId": "peoples-alliance",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "nyx",
+                "qa"
+              ],
+              "notes": "Station service availability not guaranteed."
+            }
+          ]
         },
         {
           "id": "nyx-peoples-service-station-delta",
@@ -2918,7 +4538,19 @@
             "PSS Delta",
             "People's Alliance Delta Station"
           ],
-          "notes": "Local station for Nyx I; home location and services (availability can vary)."
+          "notes": "Local station for Nyx I; home location and services (availability can vary).",
+          "factionAffiliations": [
+            {
+              "factionId": "peoples-alliance",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "nyx",
+                "qa"
+              ],
+              "notes": "Station service availability not guaranteed."
+            }
+          ]
         },
         {
           "id": "nyx-peoples-service-station-theta",
@@ -2934,7 +4566,19 @@
             "PSS Theta",
             "People's Alliance Theta Station"
           ],
-          "notes": "Basic station services; check availability."
+          "notes": "Basic station services; check availability.",
+          "factionAffiliations": [
+            {
+              "factionId": "peoples-alliance",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "nyx",
+                "qa"
+              ],
+              "notes": "Station service availability not guaranteed."
+            }
+          ]
         },
         {
           "id": "nyx-peoples-service-station-lambda",
@@ -2950,7 +4594,19 @@
             "PSS Lambda",
             "People's Alliance Lambda Station"
           ],
-          "notes": "Basic station services; check availability."
+          "notes": "Basic station services; check availability.",
+          "factionAffiliations": [
+            {
+              "factionId": "peoples-alliance",
+              "relationship": "operator",
+              "confidence": "documented",
+              "sourceIds": [
+                "nyx",
+                "qa"
+              ],
+              "notes": "Station service availability not guaranteed."
+            }
+          ]
         },
         {
           "id": "nyx-stanton-gateway",
@@ -2961,7 +4617,8 @@
           "sourceIds": [
             "nyxLive",
             "nyxTrade"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "nyx-pyro-gateway",
@@ -2972,7 +4629,8 @@
           "sourceIds": [
             "nyxLive",
             "nyxTrade"
-          ]
+          ],
+          "factionAffiliations": []
         },
         {
           "id": "nyx-nyx-i-guild-hall-hubs",
@@ -2983,7 +4641,36 @@
           "sourceIds": [
             "qa"
           ],
-          "notes": "Select an actual named hub shown on the live Starmap. Use current career/personal contract boards; no guaranteed local mission."
+          "notes": "Select an actual named hub shown on the live Starmap. Use current career/personal contract boards; no guaranteed local mission.",
+          "factionAffiliations": [
+            {
+              "factionId": "interstellar-transport-guild",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "qa",
+                "nyxGuide"
+              ]
+            },
+            {
+              "factionId": "united-resource-workers",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "qa",
+                "nyxGuide"
+              ]
+            },
+            {
+              "factionId": "mercenary-guild",
+              "relationship": "presence",
+              "confidence": "documented",
+              "sourceIds": [
+                "qa",
+                "nyxGuide"
+              ]
+            }
+          ]
         },
         {
           "id": "nyx-nyx-i-burchards-main-site",
@@ -2994,7 +4681,8 @@
           "sourceIds": [
             "nyxNames"
           ],
-          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning."
+          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning.",
+          "factionAffiliations": []
         },
         {
           "id": "nyx-nyx-i-covalex-complex-u3qn17",
@@ -3005,7 +4693,18 @@
           "sourceIds": [
             "nyxNames"
           ],
-          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning."
+          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning.",
+          "factionAffiliations": [
+            {
+              "factionId": "covalex-shipping",
+              "relationship": "presence",
+              "confidence": "unverified",
+              "sourceIds": [
+                "nyxNames"
+              ],
+              "notes": "Community map naming only; verify LIVE."
+            }
+          ]
         },
         {
           "id": "nyx-nyx-i-dohms-complex",
@@ -3016,7 +4715,8 @@
           "sourceIds": [
             "nyxNames"
           ],
-          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning."
+          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning.",
+          "factionAffiliations": []
         },
         {
           "id": "nyx-nyx-i-nams-hub",
@@ -3027,7 +4727,8 @@
           "sourceIds": [
             "nyxNames"
           ],
-          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning."
+          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning.",
+          "factionAffiliations": []
         },
         {
           "id": "nyx-nyx-i-shubin-complex-foe-759",
@@ -3038,10 +4739,22 @@
           "sourceIds": [
             "nyxNames"
           ],
-          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning."
+          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning.",
+          "factionAffiliations": [
+            {
+              "factionId": "shubin-interstellar",
+              "relationship": "presence",
+              "confidence": "unverified",
+              "sourceIds": [
+                "nyxNames"
+              ],
+              "notes": "Community map naming only; verify LIVE."
+            }
+          ]
         }
       ]
     }
   ],
-  "liveClientBuild": "13486822"
+  "liveClientBuild": "13486822",
+  "factionAffiliationNotes": "factionAffiliations source IDs resolve in factions.json. Empty lists denote no documented site-level affiliation; parent jurisdiction is only regional context. Do not infer ownership, control or current gameplay hostility."
 }
