@@ -995,6 +995,14 @@ namespace multicorp_bot
             await RoleplayController.Roleplay(ctx, prompt);
         }
 
+        [Command("rpcorrect")]
+        [Description("Corrects factual errors in public campaign memory (bot owner only).")]
+        [RequireOwner]
+        public async Task CorrectRoleplay(CommandContext ctx, [RemainingText] string prompt)
+        {
+            await RoleplayController.Roleplay(ctx, prompt, correctionsApproved: true);
+        }
+
         [Command("ooc")]
         [Description("Asks a question to the GM Out of Character")]
         public async Task Ooc(CommandContext ctx, [RemainingText] string prompt)

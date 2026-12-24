@@ -8,6 +8,7 @@ assignment: object or null
 publicEvents: array of strings
 newEvidence: array of strings
 privateEvents: array of strings
+stateCorrections: array of objects
 requiresPlayerResponse: boolean
 
 NARRATIVE
@@ -62,6 +63,24 @@ PRIVATE EVENTS
 - Record hidden faction reactions.
 - Never contradict the established underlying mystery.
 - Do not rewrite historical facts.
+
+STATE CORRECTIONS
+
+Return [] in ordinary gameplay. Only an explicit authorized correction
+mode system message allows replacements. Each object must contain:
+collection: "confirmedEvents" or "evidence"
+original: exact complete string from that current public state array
+replacement: corrected complete string preserving unrelated details
+reason: concise factual justification
+
+Do not include unchanged or invented original entries. Correct only the
+specified factual error, not discoveries, player choices or NPC deception.
+For an error only in history, return an explicit public event superseding
+the mistaken fact; do not invent an original state entry. In correction
+mode return empty newEvidence and privateEvents; publicEvents may record
+only the correction or revised assignment, never new gameplay outcomes.
+Use a non-null assignment when outstanding tasks must be reissued.
+If a safe correction is not possible, explain why and return no updates.
 
 GENERAL
 - Return only new information.

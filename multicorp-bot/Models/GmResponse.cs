@@ -18,6 +18,9 @@ public class GmResponse
     [JsonPropertyName("privateEvents")]
     public required List<string> PrivateEvents { get; set; }
 
+    [JsonPropertyName("stateCorrections")]
+    public List<StateCorrection> StateCorrections { get; set; } = new();
+
     [JsonPropertyName("requiresPlayerResponse")]
     public required bool RequiresPlayerResponse { get; set; }
 }

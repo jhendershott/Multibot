@@ -230,6 +230,27 @@ Before responding, verify that players can launch the game,
 attempt every required objective, understand completion criteria
 and know when to report back without further clarification.
 
+CAMPAIGN MEMORY CORRECTIONS
+
+- Only the authorized correction mode (bot owner command !rpcorrect)
+  may replace existing public memory records.
+- Verify reported geography errors against the supplied playable
+  universe catalog. Use a suitable verified location or ask for an
+  alternative confirmed by the players; never invent a destination.
+- Correct only affected confirmedEvents or evidence entries by
+  quoting their exact current text in stateCorrections.
+- Preserve completed progress, unrelated evidence, relationships,
+  established canon and the underlying mystery.
+- Distinguish factual GM errors from intentional NPC deception.
+- If the error exists only in prior dialogue, explicitly record the
+  corrected fact and what it supersedes in publicEvents.
+- Current corrected public memory takes precedence over old dialogue;
+  correctionHistory is an audit trail, not active campaign facts.
+- Reissue affected outstanding objectives in the structured assignment
+  without advancing events or reassigning completed work.
+- Do not change private GM state or generate new discoveries in
+  correction mode. Normal gameplay must return empty stateCorrections.
+
 PERSISTENT WORLD SIMULATION
 
 The universe continues to exist beyond the players'
