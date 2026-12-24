@@ -1,0 +1,3047 @@
+{
+  "schemaVersion": 1,
+  "patch": "5.0.0-LIVE",
+  "researchedOn": "2026-12-23",
+  "coverage": "Curated named locations, not an exhaustive game-file export; documented means source-backed, not personally tested in LIVE. Older community map entries may change. Names, access, services, contracts, ownership and markers are not guaranteed.",
+  "sourceNotes": "RSI release/Q&A and support establish playable scope; community wiki, trade and map sources supplement named locations. scverse.guide is a 4.10.0 datamine cross-reference, not proof of live accessibility.",
+  "sources": {
+    "rsi": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008085873-Locations-in-Star-Citizen",
+    "patch": "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+    "release": "https://robertsspaceindustries.com/en/comm-link/transmission/21503-This-Week-In-Star-Citizen",
+    "qa": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+    "stanton": "https://www.scverse.guide/systems/stanton/",
+    "citizenStanton": "https://www.citizenhq.space/systems/68",
+    "citizenPyro": "https://www.citizenhq.space/systems/64",
+    "pyro": "https://starcitizen.tools/Pyro",
+    "cfp": "https://starcitizen.tools/Citizens_for_Prosperity",
+    "codiga": "https://codiga.fr/en/items/outback-legs",
+    "nyx": "https://starcitizen.tools/Nyx",
+    "nyxLive": "https://timesaver.gg/blog/star-citizen-nyx-1-guide",
+    "nyxTrade": "https://sccargodeck.com/en/nyx-trade-routes",
+    "nyxNames": "https://www.citadelsc.com/en/map/nyx-i",
+    "nyxFuture": "https://www.citadelsc.com/en/guides/alpha-5",
+    "wikiStations": "https://starcitizen.tools/Space_station",
+    "wikiAdmin": "https://starcitizen.tools/Admin_office",
+    "mt": "https://starcitizen.tools/New_Babbage",
+    "hur": "https://starcitizen.tools/Hurston",
+    "arial": "https://starcitizen.tools/Arial",
+    "aberdeen": "https://starcitizen.tools/Aberdeen",
+    "ita": "https://starcitizen.tools/Ita",
+    "magda": "https://starcitizen.tools/Magda",
+    "cellin": "https://starcitizen.tools/Cellin",
+    "daymar": "https://starcitizen.tools/Daymar",
+    "yela": "https://starcitizen.tools/Yela",
+    "lyria": "https://starcitizen.tools/Lyria",
+    "wala": "https://starcitizen.tools/Wala",
+    "calliope": "https://starcitizen.tools/Calliope",
+    "clio": "https://starcitizen.tools/Clio",
+    "euterpe": "https://starcitizen.tools/Euterpe",
+    "olisar": "https://robertsspaceindustries.com/comm-link/transmission/19363-Inside-Star-Citizen",
+    "live": "https://pprgaming.com/news/star-citizen-alpha-5-0-client-hotfix-13486822-now-on-live-genesis-performance-cargo-crash/"
+  },
+  "connections": [
+    [
+      "Stanton",
+      "Pyro"
+    ],
+    [
+      "Stanton",
+      "Nyx"
+    ],
+    [
+      "Pyro",
+      "Nyx"
+    ]
+  ],
+  "systems": [
+    {
+      "name": "Stanton",
+      "notes": "Four corporate worlds; Crusader is a gas giant with a floating landing zone, not a solid surface. Gateway stations do not imply their associated jump points are open.",
+      "locations": [
+        {
+          "id": "stanton-hurston",
+          "name": "Hurston",
+          "type": "planet",
+          "parent": "Stanton",
+          "status": "documented",
+          "sourceIds": [
+            "rsi",
+            "stanton"
+          ],
+          "aliases": [
+            "Stanton I"
+          ]
+        },
+        {
+          "id": "stanton-hurston-arial",
+          "name": "Arial",
+          "type": "moon",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-aberdeen",
+          "name": "Aberdeen",
+          "type": "moon",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-magda",
+          "name": "Magda",
+          "type": "moon",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-ita",
+          "name": "Ita",
+          "type": "moon",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-crusader",
+          "name": "Crusader",
+          "type": "planet",
+          "parent": "Stanton",
+          "status": "documented",
+          "sourceIds": [
+            "rsi",
+            "stanton"
+          ],
+          "aliases": [
+            "Stanton II"
+          ],
+          "notes": "Gas giant: use Orison or orbital destinations; no ground landing."
+        },
+        {
+          "id": "stanton-crusader-cellin",
+          "name": "Cellin",
+          "type": "moon",
+          "parent": "Crusader",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-crusader-daymar",
+          "name": "Daymar",
+          "type": "moon",
+          "parent": "Crusader",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-crusader-yela",
+          "name": "Yela",
+          "type": "moon",
+          "parent": "Crusader",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-arccorp",
+          "name": "ArcCorp",
+          "type": "planet",
+          "parent": "Stanton",
+          "status": "documented",
+          "sourceIds": [
+            "rsi",
+            "stanton"
+          ],
+          "aliases": [
+            "Stanton III"
+          ]
+        },
+        {
+          "id": "stanton-arccorp-lyria",
+          "name": "Lyria",
+          "type": "moon",
+          "parent": "ArcCorp",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-arccorp-wala",
+          "name": "Wala",
+          "type": "moon",
+          "parent": "ArcCorp",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-microtech",
+          "name": "microTech",
+          "type": "planet",
+          "parent": "Stanton",
+          "status": "documented",
+          "sourceIds": [
+            "rsi",
+            "stanton"
+          ],
+          "aliases": [
+            "Stanton IV"
+          ]
+        },
+        {
+          "id": "stanton-microtech-calliope",
+          "name": "Calliope",
+          "type": "moon",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-microtech-clio",
+          "name": "Clio",
+          "type": "moon",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-microtech-euterpe",
+          "name": "Euterpe",
+          "type": "moon",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-lorville",
+          "name": "Lorville",
+          "type": "landing-zone",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "rsi"
+          ]
+        },
+        {
+          "id": "stanton-crusader-orison",
+          "name": "Orison",
+          "type": "landing-zone",
+          "parent": "Crusader",
+          "status": "documented",
+          "sourceIds": [
+            "rsi"
+          ]
+        },
+        {
+          "id": "stanton-arccorp-area18",
+          "name": "Area18",
+          "type": "landing-zone",
+          "parent": "ArcCorp",
+          "status": "documented",
+          "sourceIds": [
+            "rsi"
+          ],
+          "aliases": [
+            "Area 18"
+          ]
+        },
+        {
+          "id": "stanton-microtech-new-babbage",
+          "name": "New Babbage",
+          "type": "landing-zone",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "rsi"
+          ]
+        },
+        {
+          "id": "stanton-hurston-everus-harbor",
+          "name": "Everus Harbor",
+          "type": "station",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "citizenStanton",
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-crusader-seraphim-station",
+          "name": "Seraphim Station",
+          "type": "station",
+          "parent": "Crusader",
+          "status": "documented",
+          "sourceIds": [
+            "citizenStanton",
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-arccorp-baijini-point",
+          "name": "Baijini Point",
+          "type": "station",
+          "parent": "ArcCorp",
+          "status": "documented",
+          "sourceIds": [
+            "citizenStanton",
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-microtech-port-tressler",
+          "name": "Port Tressler",
+          "type": "station",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "citizenStanton",
+            "stanton"
+          ]
+        },
+        {
+          "id": "stanton-yela-grim-hex",
+          "name": "Grim HEX",
+          "type": "station",
+          "parent": "Yela",
+          "status": "documented",
+          "sourceIds": [
+            "rsi"
+          ],
+          "aliases": [
+            "GrimHEX",
+            "Green Imperial Housing Exchange"
+          ],
+          "notes": "Asteroid station in Yela's ring; not a surface settlement."
+        },
+        {
+          "id": "stanton-hurston-hur-l1-green-glade-station",
+          "name": "HUR-L1 Green Glade Station",
+          "type": "station",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "HUR-L1",
+            "Green Glade Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-hurston-hur-l2-faithful-dream-station",
+          "name": "HUR-L2 Faithful Dream Station",
+          "type": "station",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "HUR-L2",
+            "Faithful Dream Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-hurston-hur-l3-thundering-express-station",
+          "name": "HUR-L3 Thundering Express Station",
+          "type": "station",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "HUR-L3",
+            "Thundering Express Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-hurston-hur-l4-melodic-fields-station",
+          "name": "HUR-L4 Melodic Fields Station",
+          "type": "station",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "HUR-L4",
+            "Melodic Fields Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-hurston-hur-l5-high-course-station",
+          "name": "HUR-L5 High Course Station",
+          "type": "station",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "HUR-L5",
+            "High Course Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-crusader-cru-l1-ambitious-dream-station",
+          "name": "CRU-L1 Ambitious Dream Station",
+          "type": "station",
+          "parent": "Crusader",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "CRU-L1",
+            "Ambitious Dream Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-crusader-cru-l4-shallow-fields-station",
+          "name": "CRU-L4 Shallow Fields Station",
+          "type": "station",
+          "parent": "Crusader",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "CRU-L4",
+            "Shallow Fields Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-crusader-cru-l5-beautiful-glen-station",
+          "name": "CRU-L5 Beautiful Glen Station",
+          "type": "station",
+          "parent": "Crusader",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "CRU-L5",
+            "Beautiful Glen Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-arccorp-arc-l1-wide-forest-station",
+          "name": "ARC-L1 Wide Forest Station",
+          "type": "station",
+          "parent": "ArcCorp",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "ARC-L1",
+            "Wide Forest Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-arccorp-arc-l2-lively-pathway-station",
+          "name": "ARC-L2 Lively Pathway Station",
+          "type": "station",
+          "parent": "ArcCorp",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "ARC-L2",
+            "Lively Pathway Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-arccorp-arc-l3-modern-express-station",
+          "name": "ARC-L3 Modern Express Station",
+          "type": "station",
+          "parent": "ArcCorp",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "ARC-L3",
+            "Modern Express Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-arccorp-arc-l4-faint-glen-station",
+          "name": "ARC-L4 Faint Glen Station",
+          "type": "station",
+          "parent": "ArcCorp",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "ARC-L4",
+            "Faint Glen Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-arccorp-arc-l5-yellow-core-station",
+          "name": "ARC-L5 Yellow Core Station",
+          "type": "station",
+          "parent": "ArcCorp",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "ARC-L5",
+            "Yellow Core Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-microtech-mic-l1-shallow-frontier-station",
+          "name": "MIC-L1 Shallow Frontier Station",
+          "type": "station",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "MIC-L1",
+            "Shallow Frontier Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-microtech-mic-l2-long-forest-station",
+          "name": "MIC-L2 Long Forest Station",
+          "type": "station",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "MIC-L2",
+            "Long Forest Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-microtech-mic-l3-endless-odyssey-station",
+          "name": "MIC-L3 Endless Odyssey Station",
+          "type": "station",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "MIC-L3",
+            "Endless Odyssey Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-microtech-mic-l4-red-crossroads-station",
+          "name": "MIC-L4 Red Crossroads Station",
+          "type": "station",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "MIC-L4",
+            "Red Crossroads Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-microtech-mic-l5-modern-icarus-station",
+          "name": "MIC-L5 Modern Icarus Station",
+          "type": "station",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "wikiStations"
+          ],
+          "aliases": [
+            "MIC-L5",
+            "Modern Icarus Station"
+          ],
+          "notes": "Lagrange-point rest stop, not in low planetary orbit."
+        },
+        {
+          "id": "stanton-pyro-gateway",
+          "name": "Pyro Gateway",
+          "type": "gateway-station",
+          "parent": "Stanton",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "citizenStanton"
+          ],
+          "notes": "Terra Gateway station is not a route to playable Terra."
+        },
+        {
+          "id": "stanton-nyx-gateway",
+          "name": "Nyx Gateway",
+          "type": "gateway-station",
+          "parent": "Stanton",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "citizenStanton"
+          ],
+          "notes": "Terra Gateway station is not a route to playable Terra."
+        },
+        {
+          "id": "stanton-terra-gateway",
+          "name": "Terra Gateway",
+          "type": "gateway-station",
+          "parent": "Stanton",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "citizenStanton"
+          ],
+          "notes": "Terra Gateway station is not a route to playable Terra."
+        },
+        {
+          "id": "stanton-wikelo-emporium-dasi-station",
+          "name": "Wikelo Emporium Dasi Station",
+          "type": "station",
+          "parent": "Stanton",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "citizenStanton"
+          ],
+          "notes": "Special barter locations; check current requirements."
+        },
+        {
+          "id": "stanton-wikelo-emporium-kinga-station",
+          "name": "Wikelo Emporium Kinga Station",
+          "type": "station",
+          "parent": "Stanton",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "citizenStanton"
+          ],
+          "notes": "Special barter locations; check current requirements."
+        },
+        {
+          "id": "stanton-wikelo-emporium-selo-station",
+          "name": "Wikelo Emporium Selo Station",
+          "type": "station",
+          "parent": "Stanton",
+          "status": "documented",
+          "sourceIds": [
+            "stanton",
+            "citizenStanton"
+          ],
+          "notes": "Special barter locations; check current requirements."
+        },
+        {
+          "id": "stanton-crusader-port-olisar",
+          "name": "Port Olisar",
+          "type": "station",
+          "parent": "Crusader",
+          "status": "retired",
+          "sourceIds": [
+            "citizenStanton",
+            "stanton",
+            "olisar"
+          ],
+          "notes": "Replaced by Seraphim Station; never use as a current destination."
+        },
+        {
+          "id": "stanton-ins-jericho",
+          "name": "INS Jericho",
+          "type": "station",
+          "parent": "Stanton",
+          "status": "conditional",
+          "sourceIds": [
+            "stanton"
+          ],
+          "notes": "Military/event site; do not assume public docking or services."
+        },
+        {
+          "id": "stanton-cellin-security-post-kareah",
+          "name": "Security Post Kareah",
+          "type": "station",
+          "parent": "Cellin",
+          "status": "conditional",
+          "sourceIds": [
+            "cellin"
+          ],
+          "notes": "Security facility; not an ordinary public rest stop."
+        },
+        {
+          "id": "stanton-daymar-covalex-hub-gundo",
+          "name": "Covalex Hub Gundo",
+          "type": "station",
+          "parent": "Daymar",
+          "status": "conditional",
+          "sourceIds": [
+            "daymar"
+          ],
+          "notes": "Derelict site; not a normal cargo or service station."
+        },
+        {
+          "id": "stanton-hurston-hdms-edmond",
+          "name": "HDMS-Edmond",
+          "type": "outpost",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-hdms-hadley",
+          "name": "HDMS-Hadley",
+          "type": "outpost",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-hdms-oparei",
+          "name": "HDMS-Oparei",
+          "type": "outpost",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-hdms-pinewood",
+          "name": "HDMS-Pinewood",
+          "type": "outpost",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-hdms-stanhope",
+          "name": "HDMS-Stanhope",
+          "type": "outpost",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-hdms-thedus",
+          "name": "HDMS-Thedus",
+          "type": "outpost",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-cutters-rig",
+          "name": "Cutter's Rig",
+          "type": "settlement",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-weeping-cove",
+          "name": "Weeping Cove",
+          "type": "settlement",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-finns-folly",
+          "name": "Finn's Folly",
+          "type": "settlement",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-zephyr",
+          "name": "Zephyr",
+          "type": "settlement",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-makers-point",
+          "name": "Maker's Point",
+          "type": "settlement",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-rappel",
+          "name": "Rappel",
+          "type": "settlement",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-pickers-field",
+          "name": "Picker's Field",
+          "type": "settlement",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-ludlow",
+          "name": "Ludlow",
+          "type": "settlement",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ]
+        },
+        {
+          "id": "stanton-hurston-covalex-distribution-centre-s1dc06",
+          "name": "Covalex Distribution Centre S1DC06",
+          "type": "distribution-centre",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Check contract, security and interior access."
+        },
+        {
+          "id": "stanton-hurston-dupree-industrial-manufacturing-facility",
+          "name": "Dupree Industrial Manufacturing Facility",
+          "type": "distribution-centre",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Check contract, security and interior access."
+        },
+        {
+          "id": "stanton-hurston-greycat-stanton-i-production-complex-b",
+          "name": "Greycat Stanton I Production Complex-B",
+          "type": "distribution-centre",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Check contract, security and interior access."
+        },
+        {
+          "id": "stanton-hurston-hdpc-cassillo",
+          "name": "HDPC-Cassillo",
+          "type": "distribution-centre",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Check contract, security and interior access."
+        },
+        {
+          "id": "stanton-hurston-hdpc-farnesway",
+          "name": "HDPC-Farnesway",
+          "type": "distribution-centre",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Check contract, security and interior access."
+        },
+        {
+          "id": "stanton-hurston-sakura-sun-magnolia-workcenter",
+          "name": "Sakura Sun Magnolia Workcenter",
+          "type": "distribution-centre",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Check contract, security and interior access."
+        },
+        {
+          "id": "stanton-hurston-reclamation-disposal-orinth",
+          "name": "Reclamation & Disposal Orinth",
+          "type": "salvage-yard",
+          "parent": "Hurston",
+          "status": "documented",
+          "sourceIds": [
+            "hur",
+            "citizenStanton"
+          ],
+          "aliases": [
+            "Orinth",
+            "Hurston Reclamation"
+          ],
+          "notes": "Salvage yard, not an orbital station."
+        },
+        {
+          "id": "stanton-hurston-hdsf-adlai",
+          "name": "HDSF-Adlai",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-barnabas",
+          "name": "HDSF-Barnabas",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-breckinridge",
+          "name": "HDSF-Breckinridge",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-colfax",
+          "name": "HDSF-Colfax",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-damaris",
+          "name": "HDSF-Damaris",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-elbridge",
+          "name": "HDSF-Elbridge",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-hendricks",
+          "name": "HDSF-Hendricks",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-hiram",
+          "name": "HDSF-Hiram",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-hobart",
+          "name": "HDSF-Hobart",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-ishmael",
+          "name": "HDSF-Ishmael",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-millerand",
+          "name": "HDSF-Millerand",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-rufus",
+          "name": "HDSF-Rufus",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-sherman",
+          "name": "HDSF-Sherman",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-tamar",
+          "name": "HDSF-Tamar",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-tompkins",
+          "name": "HDSF-Tompkins",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-hurston-hdsf-zacharias",
+          "name": "HDSF-Zacharias",
+          "type": "facility",
+          "parent": "Hurston",
+          "status": "conditional",
+          "sourceIds": [
+            "hur"
+          ],
+          "notes": "Security/underground facility; rely on active contract and access."
+        },
+        {
+          "id": "stanton-arial-hdms-bezdek",
+          "name": "HDMS-Bezdek",
+          "type": "outpost",
+          "parent": "Arial",
+          "status": "documented",
+          "sourceIds": [
+            "arial",
+            "wikiAdmin"
+          ]
+        },
+        {
+          "id": "stanton-arial-hdms-lathan",
+          "name": "HDMS-Lathan",
+          "type": "outpost",
+          "parent": "Arial",
+          "status": "documented",
+          "sourceIds": [
+            "arial",
+            "wikiAdmin"
+          ]
+        },
+        {
+          "id": "stanton-aberdeen-hdms-norgaard",
+          "name": "HDMS-Norgaard",
+          "type": "outpost",
+          "parent": "Aberdeen",
+          "status": "documented",
+          "sourceIds": [
+            "aberdeen",
+            "wikiAdmin"
+          ]
+        },
+        {
+          "id": "stanton-aberdeen-hdms-anderson",
+          "name": "HDMS-Anderson",
+          "type": "outpost",
+          "parent": "Aberdeen",
+          "status": "documented",
+          "sourceIds": [
+            "aberdeen",
+            "wikiAdmin"
+          ]
+        },
+        {
+          "id": "stanton-magda-hdms-hahn",
+          "name": "HDMS-Hahn",
+          "type": "outpost",
+          "parent": "Magda",
+          "status": "documented",
+          "sourceIds": [
+            "magda",
+            "wikiAdmin"
+          ]
+        },
+        {
+          "id": "stanton-magda-hdms-perlman",
+          "name": "HDMS-Perlman",
+          "type": "outpost",
+          "parent": "Magda",
+          "status": "documented",
+          "sourceIds": [
+            "magda",
+            "wikiAdmin"
+          ]
+        },
+        {
+          "id": "stanton-ita-hdms-ryder",
+          "name": "HDMS-Ryder",
+          "type": "outpost",
+          "parent": "Ita",
+          "status": "documented",
+          "sourceIds": [
+            "ita",
+            "wikiAdmin"
+          ]
+        },
+        {
+          "id": "stanton-ita-hdms-woodruff",
+          "name": "HDMS-Woodruff",
+          "type": "outpost",
+          "parent": "Ita",
+          "status": "documented",
+          "sourceIds": [
+            "ita",
+            "wikiAdmin"
+          ]
+        },
+        {
+          "id": "stanton-aberdeen-klescher-rehabilitation-facility",
+          "name": "Klescher Rehabilitation Facility",
+          "type": "prison",
+          "parent": "Aberdeen",
+          "status": "conditional",
+          "sourceIds": [
+            "aberdeen"
+          ],
+          "aliases": [
+            "Klescher"
+          ],
+          "notes": "Prison gameplay; not a normal public meeting location."
+        },
+        {
+          "id": "stanton-cellin-terra-mills-hydrofarm",
+          "name": "Terra Mills HydroFarm",
+          "type": "outpost",
+          "parent": "Cellin",
+          "status": "documented",
+          "sourceIds": [
+            "cellin"
+          ]
+        },
+        {
+          "id": "stanton-cellin-hickes-research-outpost",
+          "name": "Hickes Research Outpost",
+          "type": "outpost",
+          "parent": "Cellin",
+          "status": "documented",
+          "sourceIds": [
+            "cellin"
+          ]
+        },
+        {
+          "id": "stanton-cellin-tram-myers-mining",
+          "name": "Tram & Myers Mining",
+          "type": "outpost",
+          "parent": "Cellin",
+          "status": "documented",
+          "sourceIds": [
+            "cellin"
+          ]
+        },
+        {
+          "id": "stanton-cellin-gallete-family-farms",
+          "name": "Gallete Family Farms",
+          "type": "outpost",
+          "parent": "Cellin",
+          "status": "documented",
+          "sourceIds": [
+            "cellin"
+          ]
+        },
+        {
+          "id": "stanton-daymar-arccorp-mining-area-141",
+          "name": "ArcCorp Mining Area 141",
+          "type": "outpost",
+          "parent": "Daymar",
+          "status": "documented",
+          "sourceIds": [
+            "daymar"
+          ]
+        },
+        {
+          "id": "stanton-daymar-shubin-mining-facility-scd-1",
+          "name": "Shubin Mining Facility SCD-1",
+          "type": "outpost",
+          "parent": "Daymar",
+          "status": "documented",
+          "sourceIds": [
+            "daymar"
+          ]
+        },
+        {
+          "id": "stanton-daymar-bountiful-harvest-hydroponics",
+          "name": "Bountiful Harvest Hydroponics",
+          "type": "outpost",
+          "parent": "Daymar",
+          "status": "documented",
+          "sourceIds": [
+            "daymar"
+          ]
+        },
+        {
+          "id": "stanton-daymar-kudre-ore",
+          "name": "Kudre Ore",
+          "type": "outpost",
+          "parent": "Daymar",
+          "status": "documented",
+          "sourceIds": [
+            "daymar"
+          ]
+        },
+        {
+          "id": "stanton-daymar-brios-breaker-yard",
+          "name": "Brio's Breaker Yard",
+          "type": "salvage-yard",
+          "parent": "Daymar",
+          "status": "documented",
+          "sourceIds": [
+            "daymar"
+          ]
+        },
+        {
+          "id": "stanton-daymar-nuen-waste-management",
+          "name": "Nuen Waste Management",
+          "type": "facility",
+          "parent": "Daymar",
+          "status": "conditional",
+          "sourceIds": [
+            "daymar"
+          ],
+          "notes": "Restricted or event/mission location."
+        },
+        {
+          "id": "stanton-daymar-jumptown",
+          "name": "Jumptown",
+          "type": "facility",
+          "parent": "Daymar",
+          "status": "conditional",
+          "sourceIds": [
+            "daymar"
+          ],
+          "notes": "Restricted or event/mission location."
+        },
+        {
+          "id": "stanton-daymar-whistlers-crypt",
+          "name": "Whistler's Crypt",
+          "type": "derelict-settlement",
+          "parent": "Daymar",
+          "status": "conditional",
+          "sourceIds": [
+            "daymar"
+          ],
+          "aliases": [
+            "Whistlers Crypt"
+          ],
+          "notes": "Unmarked; use a current mission marker or player-confirmed route."
+        },
+        {
+          "id": "stanton-yela-arccorp-mining-area-157",
+          "name": "ArcCorp Mining Area 157",
+          "type": "outpost",
+          "parent": "Yela",
+          "status": "documented",
+          "sourceIds": [
+            "yela"
+          ]
+        },
+        {
+          "id": "stanton-yela-deakins-research-outpost",
+          "name": "Deakins Research Outpost",
+          "type": "outpost",
+          "parent": "Yela",
+          "status": "documented",
+          "sourceIds": [
+            "yela"
+          ]
+        },
+        {
+          "id": "stanton-yela-benson-mining-outpost",
+          "name": "Benson Mining Outpost",
+          "type": "outpost",
+          "parent": "Yela",
+          "status": "documented",
+          "sourceIds": [
+            "yela"
+          ]
+        },
+        {
+          "id": "stanton-lyria-humboldt-mines",
+          "name": "Humboldt Mines",
+          "type": "outpost",
+          "parent": "Lyria",
+          "status": "documented",
+          "sourceIds": [
+            "lyria"
+          ]
+        },
+        {
+          "id": "stanton-lyria-loveridge-mineral-reserve",
+          "name": "Loveridge Mineral Reserve",
+          "type": "outpost",
+          "parent": "Lyria",
+          "status": "documented",
+          "sourceIds": [
+            "lyria"
+          ]
+        },
+        {
+          "id": "stanton-lyria-shubin-mining-facility-sal-2",
+          "name": "Shubin Mining Facility SAL-2",
+          "type": "outpost",
+          "parent": "Lyria",
+          "status": "documented",
+          "sourceIds": [
+            "lyria"
+          ]
+        },
+        {
+          "id": "stanton-lyria-shubin-mining-facility-sal-5",
+          "name": "Shubin Mining Facility SAL-5",
+          "type": "outpost",
+          "parent": "Lyria",
+          "status": "documented",
+          "sourceIds": [
+            "lyria"
+          ]
+        },
+        {
+          "id": "stanton-lyria-security-depot-lyria-1",
+          "name": "Security Depot Lyria-1",
+          "type": "facility",
+          "parent": "Lyria",
+          "status": "conditional",
+          "sourceIds": [
+            "lyria"
+          ],
+          "notes": "May be hostile or unmarked."
+        },
+        {
+          "id": "stanton-lyria-elsewhere",
+          "name": "Elsewhere",
+          "type": "facility",
+          "parent": "Lyria",
+          "status": "conditional",
+          "sourceIds": [
+            "lyria"
+          ],
+          "notes": "May be hostile or unmarked."
+        },
+        {
+          "id": "stanton-lyria-teddys-playhouse",
+          "name": "Teddy's Playhouse",
+          "type": "facility",
+          "parent": "Lyria",
+          "status": "conditional",
+          "sourceIds": [
+            "lyria"
+          ],
+          "notes": "May be hostile or unmarked."
+        },
+        {
+          "id": "stanton-lyria-the-orphanage",
+          "name": "The Orphanage",
+          "type": "facility",
+          "parent": "Lyria",
+          "status": "conditional",
+          "sourceIds": [
+            "lyria"
+          ],
+          "notes": "May be hostile or unmarked."
+        },
+        {
+          "id": "stanton-lyria-the-pit",
+          "name": "The Pit",
+          "type": "facility",
+          "parent": "Lyria",
+          "status": "conditional",
+          "sourceIds": [
+            "lyria"
+          ],
+          "notes": "May be hostile or unmarked."
+        },
+        {
+          "id": "stanton-lyria-wheelers",
+          "name": "Wheeler's",
+          "type": "facility",
+          "parent": "Lyria",
+          "status": "conditional",
+          "sourceIds": [
+            "lyria"
+          ],
+          "notes": "May be hostile or unmarked."
+        },
+        {
+          "id": "stanton-arccorp-paradise-cove",
+          "name": "Paradise Cove",
+          "type": "facility",
+          "parent": "ArcCorp",
+          "status": "unverified",
+          "sourceIds": [
+            "lyria",
+            "wala"
+          ],
+          "notes": "Wiki pages conflict between Lyria and Wala; do not assign until confirmed."
+        },
+        {
+          "id": "stanton-wala-shady-glen-farms",
+          "name": "Shady Glen Farms",
+          "type": "outpost",
+          "parent": "Wala",
+          "status": "documented",
+          "sourceIds": [
+            "wala"
+          ]
+        },
+        {
+          "id": "stanton-wala-arccorp-mining-area-045",
+          "name": "ArcCorp Mining Area 045",
+          "type": "outpost",
+          "parent": "Wala",
+          "status": "documented",
+          "sourceIds": [
+            "wala"
+          ]
+        },
+        {
+          "id": "stanton-wala-arccorp-mining-area-048",
+          "name": "ArcCorp Mining Area 048",
+          "type": "outpost",
+          "parent": "Wala",
+          "status": "documented",
+          "sourceIds": [
+            "wala"
+          ]
+        },
+        {
+          "id": "stanton-wala-arccorp-mining-area-056",
+          "name": "ArcCorp Mining Area 056",
+          "type": "outpost",
+          "parent": "Wala",
+          "status": "documented",
+          "sourceIds": [
+            "wala"
+          ]
+        },
+        {
+          "id": "stanton-wala-arccorp-mining-area-061",
+          "name": "ArcCorp Mining Area 061",
+          "type": "outpost",
+          "parent": "Wala",
+          "status": "documented",
+          "sourceIds": [
+            "wala"
+          ]
+        },
+        {
+          "id": "stanton-wala-samson-sons-salvage-center",
+          "name": "Samson & Son's Salvage Center",
+          "type": "salvage-yard",
+          "parent": "Wala",
+          "status": "documented",
+          "sourceIds": [
+            "wala"
+          ]
+        },
+        {
+          "id": "stanton-wala-lost-and-found",
+          "name": "Lost and Found",
+          "type": "facility",
+          "parent": "Wala",
+          "status": "conditional",
+          "sourceIds": [
+            "wala"
+          ],
+          "notes": "Verify access."
+        },
+        {
+          "id": "stanton-wala-good-times-temple",
+          "name": "Good Times Temple",
+          "type": "facility",
+          "parent": "Wala",
+          "status": "conditional",
+          "sourceIds": [
+            "wala"
+          ],
+          "notes": "Verify access."
+        },
+        {
+          "id": "stanton-microtech-shubin-mining-facility-sm0-10",
+          "name": "Shubin Mining Facility SM0-10",
+          "type": "outpost",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt"
+          ]
+        },
+        {
+          "id": "stanton-microtech-shubin-mining-facility-sm0-13",
+          "name": "Shubin Mining Facility SM0-13",
+          "type": "outpost",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt"
+          ]
+        },
+        {
+          "id": "stanton-microtech-shubin-mining-facility-sm0-18",
+          "name": "Shubin Mining Facility SM0-18",
+          "type": "outpost",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt"
+          ]
+        },
+        {
+          "id": "stanton-microtech-shubin-mining-facility-sm0-22",
+          "name": "Shubin Mining Facility SM0-22",
+          "type": "outpost",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt"
+          ]
+        },
+        {
+          "id": "stanton-microtech-rayari-deltana-research-outpost",
+          "name": "Rayari Deltana Research Outpost",
+          "type": "outpost",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt"
+          ]
+        },
+        {
+          "id": "stanton-microtech-dunboro",
+          "name": "Dunboro",
+          "type": "settlement",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt",
+            "citizenStanton"
+          ],
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+        },
+        {
+          "id": "stanton-microtech-astors-clearing",
+          "name": "Astor's Clearing",
+          "type": "settlement",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt",
+            "citizenStanton"
+          ],
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+        },
+        {
+          "id": "stanton-microtech-bloodshot-ridge",
+          "name": "Bloodshot Ridge",
+          "type": "settlement",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt",
+            "citizenStanton"
+          ],
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+        },
+        {
+          "id": "stanton-microtech-frostbite",
+          "name": "Frostbite",
+          "type": "settlement",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt",
+            "citizenStanton"
+          ],
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+        },
+        {
+          "id": "stanton-microtech-harpers-point",
+          "name": "Harper's Point",
+          "type": "settlement",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt",
+            "citizenStanton"
+          ],
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+        },
+        {
+          "id": "stanton-microtech-moreland-hills",
+          "name": "Moreland Hills",
+          "type": "settlement",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt",
+            "citizenStanton"
+          ],
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+        },
+        {
+          "id": "stanton-microtech-razors-edge",
+          "name": "Razor's Edge",
+          "type": "settlement",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt",
+            "citizenStanton"
+          ],
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+        },
+        {
+          "id": "stanton-microtech-ghost-hollow",
+          "name": "Ghost Hollow",
+          "type": "settlement",
+          "parent": "microTech",
+          "status": "documented",
+          "sourceIds": [
+            "mt",
+            "citizenStanton"
+          ],
+          "notes": "Settlements/derelict sites; not guaranteed safe or serviced."
+        },
+        {
+          "id": "stanton-microtech-covalex-distribution-centre-s4dc05",
+          "name": "Covalex Distribution Centre S4DC05",
+          "type": "distribution-centre",
+          "parent": "microTech",
+          "status": "conditional",
+          "sourceIds": [
+            "mt"
+          ],
+          "notes": "Check contract/access; don't assume public interior."
+        },
+        {
+          "id": "stanton-microtech-cry-astro-processing-plant-19-02",
+          "name": "Cry-Astro Processing Plant 19-02",
+          "type": "distribution-centre",
+          "parent": "microTech",
+          "status": "conditional",
+          "sourceIds": [
+            "mt"
+          ],
+          "notes": "Check contract/access; don't assume public interior."
+        },
+        {
+          "id": "stanton-microtech-cry-astro-processing-plant-34-12",
+          "name": "Cry-Astro Processing Plant 34-12",
+          "type": "distribution-centre",
+          "parent": "microTech",
+          "status": "conditional",
+          "sourceIds": [
+            "mt"
+          ],
+          "notes": "Check contract/access; don't assume public interior."
+        },
+        {
+          "id": "stanton-microtech-greycat-stanton-iv-production-complex-a",
+          "name": "Greycat Stanton IV Production Complex-A",
+          "type": "distribution-centre",
+          "parent": "microTech",
+          "status": "conditional",
+          "sourceIds": [
+            "mt"
+          ],
+          "notes": "Check contract/access; don't assume public interior."
+        },
+        {
+          "id": "stanton-microtech-microtech-logistics-depot-s4ld01",
+          "name": "MicroTech Logistics Depot S4LD01",
+          "type": "distribution-centre",
+          "parent": "microTech",
+          "status": "conditional",
+          "sourceIds": [
+            "mt"
+          ],
+          "notes": "Check contract/access; don't assume public interior."
+        },
+        {
+          "id": "stanton-microtech-microtech-logistics-depot-s4ld13",
+          "name": "MicroTech Logistics Depot S4LD13",
+          "type": "distribution-centre",
+          "parent": "microTech",
+          "status": "conditional",
+          "sourceIds": [
+            "mt"
+          ],
+          "notes": "Check contract/access; don't assume public interior."
+        },
+        {
+          "id": "stanton-microtech-sakura-sun-goldenrod-workcenter",
+          "name": "Sakura Sun Goldenrod Workcenter",
+          "type": "distribution-centre",
+          "parent": "microTech",
+          "status": "conditional",
+          "sourceIds": [
+            "mt"
+          ],
+          "notes": "Check contract/access; don't assume public interior."
+        },
+        {
+          "id": "stanton-microtech-outpost-54",
+          "name": "Outpost 54",
+          "type": "facility",
+          "parent": "microTech",
+          "status": "conditional",
+          "sourceIds": [
+            "mt"
+          ],
+          "notes": "Unmarked stash location; use current mission or player-confirmed directions."
+        },
+        {
+          "id": "stanton-microtech-the-necropolis",
+          "name": "The Necropolis",
+          "type": "facility",
+          "parent": "microTech",
+          "status": "conditional",
+          "sourceIds": [
+            "mt"
+          ],
+          "notes": "Unmarked stash location; use current mission or player-confirmed directions."
+        },
+        {
+          "id": "stanton-calliope-shubin-mining-facility-smca-6",
+          "name": "Shubin Mining Facility SMCa-6",
+          "type": "outpost",
+          "parent": "Calliope",
+          "status": "documented",
+          "sourceIds": [
+            "calliope"
+          ]
+        },
+        {
+          "id": "stanton-calliope-shubin-mining-facility-smca-8",
+          "name": "Shubin Mining Facility SMCa-8",
+          "type": "outpost",
+          "parent": "Calliope",
+          "status": "documented",
+          "sourceIds": [
+            "calliope"
+          ]
+        },
+        {
+          "id": "stanton-calliope-rayari-anvik-research-outpost",
+          "name": "Rayari Anvik Research Outpost",
+          "type": "outpost",
+          "parent": "Calliope",
+          "status": "documented",
+          "sourceIds": [
+            "calliope"
+          ]
+        },
+        {
+          "id": "stanton-calliope-rayari-kaltag-research-outpost",
+          "name": "Rayari Kaltag Research Outpost",
+          "type": "outpost",
+          "parent": "Calliope",
+          "status": "documented",
+          "sourceIds": [
+            "calliope"
+          ]
+        },
+        {
+          "id": "stanton-calliope-ravens-roost",
+          "name": "Raven's Roost",
+          "type": "facility",
+          "parent": "Calliope",
+          "status": "conditional",
+          "sourceIds": [
+            "calliope"
+          ],
+          "notes": "Unmarked location; verify route."
+        },
+        {
+          "id": "stanton-clio-rayari-cantwell-research-outpost",
+          "name": "Rayari Cantwell Research Outpost",
+          "type": "outpost",
+          "parent": "Clio",
+          "status": "documented",
+          "sourceIds": [
+            "clio"
+          ]
+        },
+        {
+          "id": "stanton-clio-rayari-mcgrath-research-outpost",
+          "name": "Rayari McGrath Research Outpost",
+          "type": "outpost",
+          "parent": "Clio",
+          "status": "documented",
+          "sourceIds": [
+            "clio"
+          ]
+        },
+        {
+          "id": "stanton-euterpe-buds-growery",
+          "name": "Bud's Growery",
+          "type": "outpost",
+          "parent": "Euterpe",
+          "status": "documented",
+          "sourceIds": [
+            "euterpe",
+            "wikiAdmin"
+          ]
+        },
+        {
+          "id": "stanton-euterpe-devlin-scrap-salvage",
+          "name": "Devlin Scrap & Salvage",
+          "type": "salvage-yard",
+          "parent": "Euterpe",
+          "status": "documented",
+          "sourceIds": [
+            "euterpe"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pyro",
+      "notes": "Lawless system. Station and settlement ownership and local security may change; do not infer faction control from historic lore. Pyro V is a gas giant.",
+      "locations": [
+        {
+          "id": "pyro-pyro-i",
+          "name": "Pyro I",
+          "type": "planet",
+          "parent": "Pyro",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro 1"
+          ]
+        },
+        {
+          "id": "pyro-monox",
+          "name": "Monox",
+          "type": "planet",
+          "parent": "Pyro",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro II"
+          ]
+        },
+        {
+          "id": "pyro-bloom",
+          "name": "Bloom",
+          "type": "planet",
+          "parent": "Pyro",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro III"
+          ]
+        },
+        {
+          "id": "pyro-pyro-iv",
+          "name": "Pyro IV",
+          "type": "planet",
+          "parent": "Pyro",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro 4"
+          ]
+        },
+        {
+          "id": "pyro-pyro-v",
+          "name": "Pyro V",
+          "type": "planet",
+          "parent": "Pyro",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro 5"
+          ],
+          "notes": "Gas giant; use moons and orbital stations, not a ground landing."
+        },
+        {
+          "id": "pyro-terminus",
+          "name": "Terminus",
+          "type": "planet",
+          "parent": "Pyro",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro VI"
+          ]
+        },
+        {
+          "id": "pyro-pyro-v-ignis",
+          "name": "Ignis",
+          "type": "moon",
+          "parent": "Pyro V",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro 5a"
+          ]
+        },
+        {
+          "id": "pyro-pyro-v-vatra",
+          "name": "Vatra",
+          "type": "moon",
+          "parent": "Pyro V",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro 5b"
+          ]
+        },
+        {
+          "id": "pyro-pyro-v-adir",
+          "name": "Adir",
+          "type": "moon",
+          "parent": "Pyro V",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro 5c"
+          ]
+        },
+        {
+          "id": "pyro-pyro-v-fairo",
+          "name": "Fairo",
+          "type": "moon",
+          "parent": "Pyro V",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro 5d"
+          ]
+        },
+        {
+          "id": "pyro-pyro-v-fuego",
+          "name": "Fuego",
+          "type": "moon",
+          "parent": "Pyro V",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro 5e"
+          ]
+        },
+        {
+          "id": "pyro-pyro-v-vuur",
+          "name": "Vuur",
+          "type": "moon",
+          "parent": "Pyro V",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ],
+          "aliases": [
+            "Pyro 5f"
+          ]
+        },
+        {
+          "id": "pyro-monox-checkmate-station",
+          "name": "Checkmate Station",
+          "type": "station",
+          "parent": "Monox",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ],
+          "aliases": [
+            "Checkmate"
+          ]
+        },
+        {
+          "id": "pyro-bloom-orbituary",
+          "name": "Orbituary",
+          "type": "station",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ]
+        },
+        {
+          "id": "pyro-bloom-patch-city",
+          "name": "Patch City",
+          "type": "station",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ]
+        },
+        {
+          "id": "pyro-bloom-starlight-service-station",
+          "name": "Starlight Service Station",
+          "type": "station",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ]
+        },
+        {
+          "id": "pyro-pyro-v-gaslight",
+          "name": "Gaslight",
+          "type": "station",
+          "parent": "Pyro V",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ]
+        },
+        {
+          "id": "pyro-pyro-v-rats-nest",
+          "name": "Rat's Nest",
+          "type": "station",
+          "parent": "Pyro V",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ]
+        },
+        {
+          "id": "pyro-pyro-v-rods-fuel-n-supplies",
+          "name": "Rod's Fuel 'N Supplies",
+          "type": "station",
+          "parent": "Pyro V",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ]
+        },
+        {
+          "id": "pyro-terminus-ruin-station",
+          "name": "Ruin Station",
+          "type": "station",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ]
+        },
+        {
+          "id": "pyro-terminus-endgame",
+          "name": "Endgame",
+          "type": "station",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ]
+        },
+        {
+          "id": "pyro-terminus-megumi-refueling",
+          "name": "Megumi Refueling",
+          "type": "station",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ]
+        },
+        {
+          "id": "pyro-terminus-dudley-daughters",
+          "name": "Dudley & Daughters",
+          "type": "station",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "pyro"
+          ]
+        },
+        {
+          "id": "pyro-stanton-gateway",
+          "name": "Stanton Gateway",
+          "type": "gateway-station",
+          "parent": "Pyro",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ]
+        },
+        {
+          "id": "pyro-nyx-gateway",
+          "name": "Nyx Gateway",
+          "type": "gateway-station",
+          "parent": "Pyro",
+          "status": "documented",
+          "sourceIds": [
+            "pyro",
+            "citizenPyro"
+          ]
+        },
+        {
+          "id": "pyro-pyro-i-pyam-farstat-1-3",
+          "name": "PYAM-FARSTAT-1-3",
+          "type": "abandoned-station",
+          "parent": "Pyro I",
+          "status": "conditional",
+          "sourceIds": [
+            "pyro"
+          ],
+          "notes": "Abandoned site; do not assume public landing services."
+        },
+        {
+          "id": "pyro-bloom-pyam-supvisr-3-4",
+          "name": "PYAM-SUPVISR-3-4",
+          "type": "abandoned-station",
+          "parent": "Bloom",
+          "status": "conditional",
+          "sourceIds": [
+            "pyro"
+          ],
+          "notes": "Abandoned site; do not assume public landing services."
+        },
+        {
+          "id": "pyro-bloom-pyam-farstat-3-5",
+          "name": "PYAM-FARSTAT-3-5",
+          "type": "abandoned-station",
+          "parent": "Bloom",
+          "status": "conditional",
+          "sourceIds": [
+            "pyro"
+          ],
+          "notes": "Abandoned site; do not assume public landing services."
+        },
+        {
+          "id": "pyro-pyro-v-pyam-farstat-5-1",
+          "name": "PYAM-FARSTAT-5-1",
+          "type": "abandoned-station",
+          "parent": "Pyro V",
+          "status": "conditional",
+          "sourceIds": [
+            "pyro"
+          ],
+          "notes": "Abandoned site; do not assume public landing services."
+        },
+        {
+          "id": "pyro-pyro-v-pyam-farstat-5-3",
+          "name": "PYAM-FARSTAT-5-3",
+          "type": "abandoned-station",
+          "parent": "Pyro V",
+          "status": "conditional",
+          "sourceIds": [
+            "pyro"
+          ],
+          "notes": "Abandoned site; do not assume public landing services."
+        },
+        {
+          "id": "pyro-terminus-pyam-farstat-6-2",
+          "name": "PYAM-FARSTAT-6-2",
+          "type": "abandoned-station",
+          "parent": "Terminus",
+          "status": "conditional",
+          "sourceIds": [
+            "pyro"
+          ],
+          "notes": "Abandoned site; do not assume public landing services."
+        },
+        {
+          "id": "pyro-pyam-exhang-0-1",
+          "name": "PYAM-EXHANG-0-1",
+          "type": "abandoned-station",
+          "parent": "Pyro",
+          "status": "conditional",
+          "sourceIds": [
+            "pyro"
+          ],
+          "notes": "Abandoned site; do not assume public landing services."
+        },
+        {
+          "id": "pyro-pyro-i-rustville",
+          "name": "Rustville",
+          "type": "settlement",
+          "parent": "Pyro I",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-pyro-i-stags-rut",
+          "name": "Stag's Rut",
+          "type": "settlement",
+          "parent": "Pyro I",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-pyro-i-gray-gardens-depot",
+          "name": "Gray Gardens Depot",
+          "type": "settlement",
+          "parent": "Pyro I",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-monox-jacksons-swap",
+          "name": "Jackson's Swap",
+          "type": "settlement",
+          "parent": "Monox",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-monox-last-ditch",
+          "name": "Last Ditch",
+          "type": "settlement",
+          "parent": "Monox",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-monox-sunset-mesa",
+          "name": "Sunset Mesa",
+          "type": "settlement",
+          "parent": "Monox",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-monox-yangs-place",
+          "name": "Yang's Place",
+          "type": "settlement",
+          "parent": "Monox",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-monox-arid-reach",
+          "name": "Arid Reach",
+          "type": "settlement",
+          "parent": "Monox",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-monox-ostlers-claim",
+          "name": "Ostler's Claim",
+          "type": "settlement",
+          "parent": "Monox",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-monox-slowburn-depot",
+          "name": "Slowburn Depot",
+          "type": "settlement",
+          "parent": "Monox",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-bloom-bueno-ravine",
+          "name": "Bueno Ravine",
+          "type": "settlement",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-bloom-shadowfall",
+          "name": "Shadowfall",
+          "type": "settlement",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-bloom-shepherds-rest",
+          "name": "Shepherd's Rest",
+          "type": "settlement",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-bloom-the-golden-riviera",
+          "name": "The Golden Riviera",
+          "type": "settlement",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-bloom-the-yard",
+          "name": "The Yard",
+          "type": "settlement",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-bloom-carvers-ridge",
+          "name": "Carver's Ridge",
+          "type": "settlement",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-bloom-frigid-knot",
+          "name": "Frigid Knot",
+          "type": "settlement",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-bloom-narenas-rest",
+          "name": "Narena's Rest",
+          "type": "settlement",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-bloom-windfall",
+          "name": "Windfall",
+          "type": "settlement",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-bloom-prospect-depot",
+          "name": "Prospect Depot",
+          "type": "settlement",
+          "parent": "Bloom",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-pyro-iv-chawlas-beach",
+          "name": "Chawla's Beach",
+          "type": "settlement",
+          "parent": "Pyro IV",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-pyro-iv-fallow-field",
+          "name": "Fallow Field",
+          "type": "settlement",
+          "parent": "Pyro IV",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-pyro-iv-goners-deal",
+          "name": "Goner's Deal",
+          "type": "settlement",
+          "parent": "Pyro IV",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-pyro-iv-sacrens-plot",
+          "name": "Sacren's Plot",
+          "type": "settlement",
+          "parent": "Pyro IV",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-pyro-iv-dingers-depot",
+          "name": "Dinger's Depot",
+          "type": "settlement",
+          "parent": "Pyro IV",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-ignis-ashland",
+          "name": "Ashland",
+          "type": "settlement",
+          "parent": "Ignis",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-ignis-kabirs-post",
+          "name": "Kabir's Post",
+          "type": "settlement",
+          "parent": "Ignis",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-adir-prophets-peak",
+          "name": "Prophet's Peak",
+          "type": "settlement",
+          "parent": "Adir",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-vatra-seers-canyon",
+          "name": "Seer's Canyon",
+          "type": "settlement",
+          "parent": "Vatra",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-fairo-feo-canyon-depot",
+          "name": "Feo Canyon Depot",
+          "type": "settlement",
+          "parent": "Fairo",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-terminus-blackrock-exchange",
+          "name": "Blackrock Exchange",
+          "type": "settlement",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-terminus-bullocks-reach",
+          "name": "Bullock's Reach",
+          "type": "settlement",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-terminus-canard-view",
+          "name": "Canard View",
+          "type": "settlement",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-terminus-kinder-plots",
+          "name": "Kinder Plots",
+          "type": "settlement",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-terminus-last-landings",
+          "name": "Last Landings",
+          "type": "settlement",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-terminus-rough-landing",
+          "name": "Rough Landing",
+          "type": "settlement",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-terminus-scarpers-turn",
+          "name": "Scarper's Turn",
+          "type": "settlement",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-terminus-stonetree",
+          "name": "Stonetree",
+          "type": "settlement",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        },
+        {
+          "id": "pyro-terminus-watchers-depot",
+          "name": "Watcher's Depot",
+          "type": "settlement",
+          "parent": "Terminus",
+          "status": "documented",
+          "sourceIds": [
+            "citizenPyro",
+            "codiga"
+          ],
+          "notes": "Do not assume faction, armistice, trade or refueling; verify on arrival."
+        }
+      ]
+    },
+    {
+      "name": "Nyx",
+      "notes": "Levski is on Delamar. Nyx I is playable from 5.0; use a Starmap Guild Hall hub or a live contract marker rather than inventing site names. Ground locations lack refuel/repair and cannot be set as home or imprint.",
+      "locations": [
+        {
+          "id": "nyx-nyx-i",
+          "name": "Nyx I",
+          "type": "planet",
+          "parent": "Nyx",
+          "status": "documented",
+          "sourceIds": [
+            "release",
+            "qa",
+            "nyxLive"
+          ],
+          "aliases": [
+            "Nyx 1"
+          ],
+          "notes": "Surface explorable; Guild Hall hubs are routable; regional contracts vary."
+        },
+        {
+          "id": "nyx-nyx-ii",
+          "name": "Nyx II",
+          "type": "planet",
+          "parent": "Nyx",
+          "status": "not-playable",
+          "sourceIds": [
+            "nyx",
+            "nyxFuture"
+          ],
+          "notes": "Announced future content, not a verified playable surface in 5.0."
+        },
+        {
+          "id": "nyx-nyx-iii",
+          "name": "Nyx III",
+          "type": "planet",
+          "parent": "Nyx",
+          "status": "not-playable",
+          "sourceIds": [
+            "nyx",
+            "nyxFuture"
+          ],
+          "notes": "Announced future content, not a verified playable surface in 5.0."
+        },
+        {
+          "id": "nyx-glaciem-ring",
+          "name": "Glaciem Ring",
+          "type": "asteroid-belt",
+          "parent": "Nyx",
+          "status": "documented",
+          "sourceIds": [
+            "nyx"
+          ],
+          "notes": "Contains Delamar."
+        },
+        {
+          "id": "nyx-glaciem-ring-delamar",
+          "name": "Delamar",
+          "type": "asteroid",
+          "parent": "Glaciem Ring",
+          "status": "documented",
+          "sourceIds": [
+            "nyx"
+          ],
+          "aliases": [
+            "Delemar"
+          ],
+          "notes": "Not a planet."
+        },
+        {
+          "id": "nyx-delamar-levski",
+          "name": "Levski",
+          "type": "landing-zone",
+          "parent": "Delamar",
+          "status": "documented",
+          "sourceIds": [
+            "nyx",
+            "nyxTrade"
+          ],
+          "notes": "Landing zone on Delamar, in Nyx (not Stanton)."
+        },
+        {
+          "id": "nyx-peoples-service-station-alpha",
+          "name": "People's Service Station Alpha",
+          "type": "station",
+          "parent": "Nyx",
+          "status": "documented",
+          "sourceIds": [
+            "nyx",
+            "nyxTrade"
+          ],
+          "aliases": [
+            "PSS Alpha",
+            "People's Alliance Alpha Station"
+          ],
+          "notes": "Basic station services; check availability."
+        },
+        {
+          "id": "nyx-peoples-service-station-delta",
+          "name": "People's Service Station Delta",
+          "type": "station",
+          "parent": "Nyx",
+          "status": "documented",
+          "sourceIds": [
+            "nyx",
+            "nyxTrade"
+          ],
+          "aliases": [
+            "PSS Delta",
+            "People's Alliance Delta Station"
+          ],
+          "notes": "Local station for Nyx I; home location and services (availability can vary)."
+        },
+        {
+          "id": "nyx-peoples-service-station-theta",
+          "name": "People's Service Station Theta",
+          "type": "station",
+          "parent": "Nyx",
+          "status": "documented",
+          "sourceIds": [
+            "nyx",
+            "nyxTrade"
+          ],
+          "aliases": [
+            "PSS Theta",
+            "People's Alliance Theta Station"
+          ],
+          "notes": "Basic station services; check availability."
+        },
+        {
+          "id": "nyx-peoples-service-station-lambda",
+          "name": "People's Service Station Lambda",
+          "type": "station",
+          "parent": "Nyx",
+          "status": "documented",
+          "sourceIds": [
+            "nyx",
+            "nyxTrade"
+          ],
+          "aliases": [
+            "PSS Lambda",
+            "People's Alliance Lambda Station"
+          ],
+          "notes": "Basic station services; check availability."
+        },
+        {
+          "id": "nyx-stanton-gateway",
+          "name": "Stanton Gateway",
+          "type": "gateway-station",
+          "parent": "Nyx",
+          "status": "documented",
+          "sourceIds": [
+            "nyxLive",
+            "nyxTrade"
+          ]
+        },
+        {
+          "id": "nyx-pyro-gateway",
+          "name": "Pyro Gateway",
+          "type": "gateway-station",
+          "parent": "Nyx",
+          "status": "documented",
+          "sourceIds": [
+            "nyxLive",
+            "nyxTrade"
+          ]
+        },
+        {
+          "id": "nyx-nyx-i-guild-hall-hubs",
+          "name": "Guild Hall hubs",
+          "type": "location-class",
+          "parent": "Nyx I",
+          "status": "documented",
+          "sourceIds": [
+            "qa"
+          ],
+          "notes": "Select an actual named hub shown on the live Starmap. Use current career/personal contract boards; no guaranteed local mission."
+        },
+        {
+          "id": "nyx-nyx-i-burchards-main-site",
+          "name": "Burchard's Main Site",
+          "type": "settlement",
+          "parent": "Nyx I",
+          "status": "unverified",
+          "sourceIds": [
+            "nyxNames"
+          ],
+          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning."
+        },
+        {
+          "id": "nyx-nyx-i-covalex-complex-u3qn17",
+          "name": "Covalex Complex U3QN17",
+          "type": "settlement",
+          "parent": "Nyx I",
+          "status": "unverified",
+          "sourceIds": [
+            "nyxNames"
+          ],
+          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning."
+        },
+        {
+          "id": "nyx-nyx-i-dohms-complex",
+          "name": "Dohm's Complex",
+          "type": "settlement",
+          "parent": "Nyx I",
+          "status": "unverified",
+          "sourceIds": [
+            "nyxNames"
+          ],
+          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning."
+        },
+        {
+          "id": "nyx-nyx-i-nams-hub",
+          "name": "Nam's Hub",
+          "type": "settlement",
+          "parent": "Nyx I",
+          "status": "unverified",
+          "sourceIds": [
+            "nyxNames"
+          ],
+          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning."
+        },
+        {
+          "id": "nyx-nyx-i-shubin-complex-foe-759",
+          "name": "Shubin Complex FOE-759",
+          "type": "settlement",
+          "parent": "Nyx I",
+          "status": "unverified",
+          "sourceIds": [
+            "nyxNames"
+          ],
+          "notes": "Listed by community map; exact 5.0 LIVE name, access and marker not independently checked. Confirm in game before assigning."
+        }
+      ]
+    }
+  ],
+  "liveClientBuild": "13486822"
+}

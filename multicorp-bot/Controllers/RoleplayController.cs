@@ -1,6 +1,7 @@
 using DSharpPlus.CommandsNext;
 using DSharpPlus.CommandsNext.Attributes;
 using multicorp_bot.Models;
+using multicorp_bot.Services;
 using OpenAI.Chat;
 using System;
 using System.Collections.Generic;
@@ -68,7 +69,8 @@ namespace multicorp_bot.Controllers
             - Keep responses concise and suitable for Discord.
         ";
 
-        private static async Task<List<ChatMessage>> LoadCampaignContext(bool includeGmState = false, bool includeResponseFormat = true)
+        private static async Task<List<ChatMessage>> LoadCampaignContext(bool includeGmState = false, bool includeResponseFormat = true,
+            string? playerInput = null, IEnumerable<RoleplayMessage>? recentHistory = null)
         {
             var instructions = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "instructions.txt"));
             var canon = await LoadCompactJson(Path.Combine(CampaignPath, "canon.json"));
@@ -96,6 +98,10 @@ namespace multicorp_bot.Controllers
             }
             
             messages.Add(new SystemChatMessage($"<campaign_state>{state}</campaign_state>"));
+            messages.Add(new SystemChatMessage(await UniverseKnowledge.BuildPromptAsync(
+                ProjectRoot, playerInput, (recentHistory ?? Enumerable.Empty<RoleplayMessage>())
+                    .Where(entry => entry.Role == "user" || entry.Role == "assistant")
+                    .Select(entry => entry.Content), state, canon)));
 
             return messages;
         }
@@ -133,10 +139,10 @@ namespace multicorp_bot.Controllers
 
                 await ctx.Channel.TriggerTypingAsync();
 
-                var messages = await LoadCampaignContext(includeGmState: true);
-
-                // Load conversation history
+                // Load conversation history before retrieving relevant geography.
                 var history = await LoadConversationHistory();
+                var messages = await LoadCampaignContext(includeGmState: true,
+                    playerInput: prompt, recentHistory: history);
 
                 AppendConversationHistory(messages, history);
 
@@ -269,10 +275,12 @@ namespace multicorp_bot.Controllers
             try
             {
                 await ctx.Channel.TriggerTypingAsync();
-                var messages = await LoadCampaignContext(includeGmState: false, includeResponseFormat: false);
+                var history = await LoadConversationHistory();
+                var messages = await LoadCampaignContext(includeGmState: false, includeResponseFormat: false,
+                    playerInput: prompt, recentHistory: history);
                 messages.Add(new SystemChatMessage(
                     "Answer out of character using only known " +
-                    "campaign information. Do not advance the " +
+                    "campaign information and supplied public universe geography. Do not advance the " +
                     "story or invent information. Be concise."));
 
                 var options = new ChatCompletionOptions
@@ -374,13 +382,14 @@ namespace multicorp_bot.Controllers
                 stage = "load campaign context";
                 Console.WriteLine($"[RP INIT] {stage}");
 
-                var messages = await LoadCampaignContext(includeResponseFormat: false);
-
-                Console.WriteLine($"[RP INIT] Loaded {messages.Count} context messages.");
                 stage = "read initialization prompt";
                 Console.WriteLine($"[RP INIT] {stage}");
                 string initializationPrompt =
                     await File.ReadAllTextAsync(Path.Combine(CampaignPath, "initialize-gm.txt"));
+                stage = "load campaign context";
+                var messages = await LoadCampaignContext(includeResponseFormat: false,
+                    playerInput: initializationPrompt);
+                Console.WriteLine($"[RP INIT] Loaded {messages.Count} context messages.");
 
                 messages.Add(new UserChatMessage(
                     initializationPrompt +
