@@ -1,6 +1,7 @@
 using DSharpPlus.CommandsNext;
 using DSharpPlus.CommandsNext.Attributes;
 using multicorp_bot.Models;
+using multicorp_bot.Services;
 using OpenAI.Chat;
 using System;
 using System.Collections.Generic;
@@ -68,7 +69,8 @@ namespace multicorp_bot.Controllers
             - Keep responses concise and suitable for Discord.
         ";
 
-        private static async Task<List<ChatMessage>> LoadCampaignContext(bool includeGmState = false, bool includeResponseFormat = true)
+        private static async Task<List<ChatMessage>> LoadCampaignContext(bool includeGmState = false, bool includeResponseFormat = true,
+            string? playerInput = null, IEnumerable<RoleplayMessage>? recentHistory = null)
         {
             var instructions = await File.ReadAllTextAsync(Path.Combine(CampaignPath, "instructions.txt"));
             var canon = await LoadCompactJson(Path.Combine(CampaignPath, "canon.json"));
@@ -96,11 +98,22 @@ namespace multicorp_bot.Controllers
             }
             
             messages.Add(new SystemChatMessage($"<campaign_state>{state}</campaign_state>"));
+            messages.Add(new SystemChatMessage(
+                "Current public state and explicit corrections take precedence over superseded " +
+                "conversation history. correctionHistory is an audit log, not current facts: " +
+                "original entries are obsolete unless explicitly restored by a later correction. " +
+                "Never revive them or undo an approved correction in a normal turn. " +
+                "An explicit public correction of a history-only error also takes precedence. " +
+                "These corrections do not rewrite unrelated canon or the private mystery."));
+            messages.Add(new SystemChatMessage(await UniverseKnowledge.BuildPromptAsync(
+                ProjectRoot, playerInput, (recentHistory ?? Enumerable.Empty<RoleplayMessage>())
+                    .Where(entry => entry.Role == "user" || entry.Role == "assistant")
+                    .Select(entry => entry.Content), state, canon)));
 
             return messages;
         }
 
-        public async Task Roleplay(CommandContext ctx, string prompt)
+        public async Task Roleplay(CommandContext ctx, string prompt, bool correctionsApproved = false)
         {
             if (!await HasPrompt(ctx, prompt))
             {
@@ -133,20 +146,35 @@ namespace multicorp_bot.Controllers
 
                 await ctx.Channel.TriggerTypingAsync();
 
-                var messages = await LoadCampaignContext(includeGmState: true);
-
-                // Load conversation history
+                // Load conversation history before retrieving relevant geography.
                 var history = await LoadConversationHistory();
+                var messages = await LoadCampaignContext(includeGmState: !correctionsApproved,
+                    playerInput: prompt, recentHistory: history);
+
+                messages.Add(new SystemChatMessage(correctionsApproved
+                    ? "AUTHORIZED PUBLIC MEMORY CORRECTION MODE. Correct only the factual error specified " +
+                      "by the bot owner. Copy original strings exactly from confirmedEvents or evidence; " +
+                      "replace only affected records and preserve their unrelated details and player progress. " +
+                      "Use the supplied universe context to verify any named replacement destination. " +
+                      "If no suitable verified location is available, explain and ask for a player-confirmed " +
+                      "alternative without saving any changes. If the error exists only in conversation " +
+                      "history, record an explicit publicEvents correction identifying what is superseded. " +
+                      "Reissue affected outstanding objectives as an assignment, retaining completed progress. " +
+                      "Do not advance the story, invent discoveries, modify private state or generate new evidence. " +
+                      "Return empty newEvidence and privateEvents. Return no corrections or publicEvents if " +
+                      "you cannot safely resolve the error."
+                    : "NORMAL GAMEPLAY MODE. Return an empty stateCorrections array. " +
+                      "Only the dedicated owner-only correction command can replace existing memories."));
 
                 AppendConversationHistory(messages, history);
 
                 // Add current player input
-                messages.Add(new UserChatMessage(prompt));
+                messages.Add(new UserChatMessage(correctionsApproved ? $"[OOC: correction request] {prompt}" : prompt));
 
                 // Configure JSON response
                 var options = new ChatCompletionOptions
                 {
-                    MaxOutputTokenCount = 3000,
+                    MaxOutputTokenCount = correctionsApproved ? 6000 : 3000,
                     ResponseFormat = ChatResponseFormat.CreateJsonObjectFormat()
                 };
 
@@ -192,6 +220,7 @@ namespace multicorp_bot.Controllers
                     || gmResponse.PublicEvents == null
                     || gmResponse.NewEvidence == null
                     || gmResponse.PrivateEvents == null
+                    || gmResponse.StateCorrections == null
                     || !IsValidAssignment(gmResponse.Assignment))
                 {
                     await ctx.RespondAsync(
@@ -208,12 +237,49 @@ namespace multicorp_bot.Controllers
                 Console.WriteLine(
                     $"[GM] Private events: {gmResponse.PrivateEvents.Count}");
 
-                await UpdatePublicState(gmResponse);
-                await UpdatePrivateState(gmResponse);
+                if (!correctionsApproved && gmResponse.StateCorrections.Count > 0)
+                {
+                    await ctx.RespondAsync("The GM proposed a memory correction outside correction mode. " +
+                        "Ask the bot owner to use !rpcorrect. No state was changed.");
+                    return;
+                }
+
+                if (correctionsApproved)
+                {
+                    if (gmResponse.NewEvidence.Count > 0 || gmResponse.PrivateEvents.Count > 0)
+                    {
+                        await ctx.RespondAsync("The correction attempted to add evidence or private events. No state was changed.");
+                        return;
+                    }
+
+                    if (gmResponse.StateCorrections.Count == 0 &&
+                        !gmResponse.PublicEvents.Any(x => !string.IsNullOrWhiteSpace(x)))
+                    {
+                        await SendResponse(ctx, "No memory changes were saved.\n\n" + FormatGmResponse(gmResponse));
+                        return;
+                    }
+                }
+
+                try
+                {
+                    await UpdatePublicState(gmResponse, correctionsApproved);
+                }
+                catch (InvalidDataException) when (correctionsApproved)
+                {
+                    Console.WriteLine("[RP CORRECT] Correction validation failed; no public state saved.");
+                    await ctx.RespondAsync("The correction did not match current public memory or was invalid. " +
+                        "No state was changed. Specify the incorrect fact and try again.");
+                    return;
+                }
+
+                if (!correctionsApproved)
+                    await UpdatePrivateState(gmResponse);
                 Console.WriteLine("[GM] State updates saved.");
                 Console.WriteLine($"[GM] Campaign path: {CampaignPath}");
 
                 string message = FormatGmResponse(gmResponse);
+                if (correctionsApproved)
+                    message = "**Public memory correction saved.**\n\n" + message;
                 Console.WriteLine($"[GM] Assignment: {gmResponse.Assignment?.Title ?? "None"}");
                 Console.WriteLine($"[GM] Required objectives: {gmResponse.Assignment?.RequiredObjectives.Count ?? 0}");
                 Console.WriteLine($"[GM] Optional objectives: {gmResponse.Assignment?.OptionalObjectives.Count ?? 0}");
@@ -228,7 +294,7 @@ namespace multicorp_bot.Controllers
                 history.Add(new RoleplayMessage
                 {
                     Role = "user",
-                    Content = prompt,
+                    Content = correctionsApproved ? $"[OOC: applied correction request] {prompt}" : prompt,
                     DiscordUserId = ctx.User.Id
                 });
 
@@ -269,10 +335,12 @@ namespace multicorp_bot.Controllers
             try
             {
                 await ctx.Channel.TriggerTypingAsync();
-                var messages = await LoadCampaignContext(includeGmState: false, includeResponseFormat: false);
+                var history = await LoadConversationHistory();
+                var messages = await LoadCampaignContext(includeGmState: false, includeResponseFormat: false,
+                    playerInput: prompt, recentHistory: history);
                 messages.Add(new SystemChatMessage(
                     "Answer out of character using only known " +
-                    "campaign information. Do not advance the " +
+                    "campaign information and supplied public universe geography. Do not advance the " +
                     "story or invent information. Be concise."));
 
                 var options = new ChatCompletionOptions
@@ -374,13 +442,14 @@ namespace multicorp_bot.Controllers
                 stage = "load campaign context";
                 Console.WriteLine($"[RP INIT] {stage}");
 
-                var messages = await LoadCampaignContext(includeResponseFormat: false);
-
-                Console.WriteLine($"[RP INIT] Loaded {messages.Count} context messages.");
                 stage = "read initialization prompt";
                 Console.WriteLine($"[RP INIT] {stage}");
                 string initializationPrompt =
                     await File.ReadAllTextAsync(Path.Combine(CampaignPath, "initialize-gm.txt"));
+                stage = "load campaign context";
+                var messages = await LoadCampaignContext(includeResponseFormat: false,
+                    playerInput: initializationPrompt);
+                Console.WriteLine($"[RP INIT] Loaded {messages.Count} context messages.");
 
                 messages.Add(new UserChatMessage(
                     initializationPrompt +
@@ -392,7 +461,7 @@ namespace multicorp_bot.Controllers
                 var options = new ChatCompletionOptions
                 {
                     ResponseFormat = ChatResponseFormat.CreateJsonObjectFormat(),
-                    MaxOutputTokenCount = 4000
+                    MaxOutputTokenCount = 10000
                 };
 
                 stage = "OpenAI initialization request";
@@ -700,30 +769,6 @@ namespace multicorp_bot.Controllers
                 });
         }
 
-        private static void AppendStateEntries(JsonObject state, string property, IEnumerable<string> entries)
-        {
-            if (state[property] == null)
-            {
-                state[property] = new JsonArray();
-            }
-
-            var array = state[property]!.AsArray();
-
-            foreach (string entry in entries)
-            {
-                if (string.IsNullOrWhiteSpace(entry))
-                    continue;
-
-                bool exists = array.Any(
-                    x => x?.ToString() == entry);
-
-                if (!exists)
-                {
-                    array.Add(entry);
-                }
-            }
-        }
-
         private static async Task SaveJson<T>(string path,T value)
         {
             string json = JsonSerializer.Serialize(
@@ -740,18 +785,16 @@ namespace multicorp_bot.Controllers
             File.Move(tempPath, path, overwrite: true);
         }
 
-        private static async Task UpdatePublicState(GmResponse response)
+        private static async Task UpdatePublicState(GmResponse response, bool correctionsApproved)
         {
             string path = Path.Combine(CampaignDataPath, "state.json");
+            var state = JsonNode.Parse(await File.ReadAllTextAsync(path))!.AsObject();
 
-            var state = JsonNode.Parse(
-                await File.ReadAllTextAsync(path))!.AsObject();
-
-            AppendStateEntries(state, "confirmedEvents", response.PublicEvents);
-
-            AppendStateEntries(state,"evidence", response.NewEvidence);
-
-            await SaveJson(path, state);
+            var updated = CampaignMemory.Apply(state, response.StateCorrections,
+                response.PublicEvents, response.NewEvidence, correctionsApproved);
+            if (correctionsApproved && JsonNode.DeepEquals(state, updated))
+                throw new InvalidDataException("No public memory change was produced.");
+            await SaveJson(path, updated);
         }
 
         private static async Task UpdatePrivateState(GmResponse response)
@@ -796,8 +839,8 @@ namespace multicorp_bot.Controllers
                 directory = directory.Parent;
             }
 
-            throw new DirectoryNotFoundException(
-                "Could not locate the Multibot project root.");
+            // Published applications do not include the project file.
+            return AppContext.BaseDirectory;
         }
     }
 }

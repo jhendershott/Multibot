@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "patch": "5.0.0-LIVE",
+  "researchedOn": "2026-12-23",
+  "coverage": "Curated factions and guilds relevant to the playable Persistent Universe. Documented lore/older gameplay does not establish current LIVE jurisdiction, reputation mechanics, hostility or mission availability. No independent live verification. Empty affiliations mean unknown, not unclaimed. Source IDs in location factionAffiliations resolve here.",
+  "sources": {
+    "qa": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+    "nyxGuide": "https://robertsspaceindustries.com/en/comm-link/transmission/21475-Travelers-Guide-To-The-Galaxy-Nyx-I",
+    "jurisdiction": "https://starcitizen.tools/Jurisdictions",
+    "hurston": "https://starcitizen.tools/Hurston_Dynamics",
+    "hurSecurity": "https://starcitizen.tools/Hurston_Security",
+    "crusader": "https://starcitizen.tools/CRUS",
+    "arc": "https://starcitizen.tools/ARCC",
+    "micro": "https://starcitizen.tools/MicroTech_(company)",
+    "cfp": "https://starcitizen.tools/Citizens_for_Prosperity",
+    "hh": "https://starcitizen.tools/Headhunters",
+    "rr": "https://starcitizen.tools/Rough_and_Ready",
+    "pyro": "https://starcitizen.tools/Pyro",
+    "xt": "https://starcitizen.tools/Xenothreat",
+    "lastDitch": "https://starcitizen.tools/Last_Ditch",
+    "shadowfall": "https://starcitizen.tools/Shadowfall",
+    "frontier": "https://starcitizen.tools/Frontier_Fighters",
+    "nine": "https://starcitizen.tools/Nine_Tails",
+    "grim": "https://starcitizen.tools/Grim_HEX",
+    "dusters": "https://starcitizen.tools/Dusters",
+    "pa": "https://starcitizen.tools/People%27s_Alliance",
+    "nyx": "https://starcitizen.tools/Nyx",
+    "interstellar": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.4.0",
+    "rest": "https://starcitizen.tools/Rest_%26_Relax",
+    "everus": "https://starcitizen.tools/Everus_Harbor",
+    "tressler": "https://starcitizen.tools/Port_Tressler",
+    "seraphim": "https://starcitizen.tools/Seraphim_Station",
+    "klescher": "https://starcitizen.tools/Klescher_Rehabilitation_Facilities",
+    "hdms": "https://starcitizen.tools/HDMS",
+    "covalex": "https://starcitizen.tools/Covalex_Distribution_Centre_S1DC06",
+    "arcPlanet": "https://starcitizen.tools/Stanton_III",
+    "stanton": "https://www.scverse.guide/systems/stanton/",
+    "rsi": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008085873-Locations-in-Star-Citizen",
+    "hur": "https://starcitizen.tools/Hurston",
+    "mt": "https://starcitizen.tools/New_Babbage",
+    "nyxNames": "https://www.citadelsc.com/en/map/nyx-i",
+    "codiga": "https://codiga.fr/en/items/outback-legs",
+    "arial": "https://starcitizen.tools/Arial",
+    "aberdeen": "https://starcitizen.tools/Aberdeen",
+    "ita": "https://starcitizen.tools/Ita",
+    "magda": "https://starcitizen.tools/Magda",
+    "cellin": "https://starcitizen.tools/Cellin",
+    "daymar": "https://starcitizen.tools/Daymar",
+    "yela": "https://starcitizen.tools/Yela",
+    "lyria": "https://starcitizen.tools/Lyria",
+    "wala": "https://starcitizen.tools/Wala",
+    "calliope": "https://starcitizen.tools/Calliope",
+    "clio": "https://starcitizen.tools/Clio",
+    "euterpe": "https://starcitizen.tools/Euterpe"
+  },
+  "systemContext": [
+    {
+      "system": "Stanton",
+      "factionId": "uee",
+      "relationship": "jurisdiction",
+      "confidence": "documented",
+      "sourceIds": [
+        "jurisdiction"
+      ],
+      "notes": "General imperial jurisdiction; local exceptions and law enforcement coverage vary."
+    },
+    {
+      "system": "Nyx",
+      "factionId": "peoples-alliance",
+      "relationship": "presence",
+      "confidence": "documented",
+      "sourceIds": [
+        "pa",
+        "qa"
+      ],
+      "notes": "Broad political presence, not control of every site; Nyx I is lawless."
+    }
+  ],
+  "factions": [
+    {
+      "id": "uee",
+      "name": "United Empire of Earth",
+      "type": "government",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [
+        "UEE"
+      ],
+      "summary": "Imperial government; planetary corporations exercise delegated local authority in Stanton.",
+      "gameplay": "Imperial law and enforcement form regional context; confirm current jurisdiction and CrimeStat in game.",
+      "sourceIds": [
+        "jurisdiction",
+        "rsi"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "hurston-dynamics",
+      "name": "Hurston Dynamics",
+      "type": "corporation",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [
+        "Hurston Dynamics Corporation"
+      ],
+      "summary": "Arms manufacturing, industrial extraction and corporate labor control; headquartered on Hurston.",
+      "gameplay": "Check available local security or industrial hauling contracts; do not presume a reputation issuer or an unlocked evaluation from ownership.",
+      "sourceIds": [
+        "hurston",
+        "hurSecurity",
+        "hdms"
+      ],
+      "relationships": [
+        {
+          "factionId": "hurston-security",
+          "relationship": "parent",
+          "confidence": "documented",
+          "sourceIds": [
+            "hurSecurity"
+          ],
+          "notes": "Internal security division."
+        }
+      ]
+    },
+    {
+      "id": "hurston-security",
+      "name": "Hurston Security",
+      "type": "security",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [],
+      "summary": "Internal corporate police and asset protection for Hurston Dynamics.",
+      "gameplay": "Use current mercenary/security contracts if available; no guarantee of specific reputation unlocks.",
+      "sourceIds": [
+        "hurSecurity",
+        "hurston"
+      ],
+      "relationships": [
+        {
+          "factionId": "hurston-dynamics",
+          "relationship": "division",
+          "confidence": "documented",
+          "sourceIds": [
+            "hurSecurity"
+          ],
+          "notes": "Corporate security force."
+        }
+      ]
+    },
+    {
+      "id": "crusader-industries",
+      "name": "Crusader Industries",
+      "type": "corporation",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [],
+      "summary": "Shipbuilding corporation governing Crusader and its moons.",
+      "gameplay": "Regional logistics and security opportunities depend on live listings.",
+      "sourceIds": [
+        "crusader",
+        "jurisdiction"
+      ],
+      "relationships": [
+        {
+          "factionId": "crusader-security",
+          "relationship": "parent",
+          "confidence": "documented",
+          "sourceIds": [
+            "crusader"
+          ],
+          "notes": "Regional security force."
+        }
+      ]
+    },
+    {
+      "id": "crusader-security",
+      "name": "Crusader Security",
+      "type": "security",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [],
+      "summary": "Local law enforcement and asset protection in the Crusader region.",
+      "gameplay": "Check available security contracts, no guaranteed mission or reputation threshold.",
+      "sourceIds": [
+        "crusader",
+        "nine"
+      ],
+      "relationships": [
+        {
+          "factionId": "crusader-industries",
+          "relationship": "division",
+          "confidence": "documented",
+          "sourceIds": [
+            "crusader"
+          ],
+          "notes": "Corporate security."
+        },
+        {
+          "factionId": "nine-tails",
+          "relationship": "rival",
+          "confidence": "documented",
+          "sourceIds": [
+            "nine"
+          ],
+          "notes": "Nine Tails activity challenges local security."
+        }
+      ]
+    },
+    {
+      "id": "arccorp",
+      "name": "ArcCorp",
+      "type": "corporation",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [
+        "Arc Corp"
+      ],
+      "summary": "Industrial megacorporation that owns the planet ArcCorp, with regional jurisdiction over Lyria and Wala.",
+      "gameplay": "Industrial logistics or security work only when offered; local site operators can differ.",
+      "sourceIds": [
+        "arc",
+        "arcPlanet"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "microtech",
+      "name": "microTech",
+      "type": "corporation",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [
+        "microTech Corporation"
+      ],
+      "summary": "Technology corporation governing microTech and its moons.",
+      "gameplay": "Check live contracts for local logistics and security.",
+      "sourceIds": [
+        "micro",
+        "tressler"
+      ],
+      "relationships": [
+        {
+          "factionId": "mt-protection-services",
+          "relationship": "parent",
+          "confidence": "documented",
+          "sourceIds": [
+            "micro"
+          ],
+          "notes": "Local protection force."
+        }
+      ]
+    },
+    {
+      "id": "mt-protection-services",
+      "name": "MT Protection Services",
+      "type": "security",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [
+        "microTech Protection Services"
+      ],
+      "summary": "Corporate law enforcement for the microTech region.",
+      "gameplay": "Check live security mission listings.",
+      "sourceIds": [
+        "micro"
+      ],
+      "relationships": [
+        {
+          "factionId": "microtech",
+          "relationship": "division",
+          "confidence": "documented",
+          "sourceIds": [
+            "micro"
+          ],
+          "notes": "Corporate security."
+        }
+      ]
+    },
+    {
+      "id": "rest-relax",
+      "name": "Rest & Relax",
+      "type": "corporation",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [
+        "Rest and Relax",
+        "R&R"
+      ],
+      "summary": "Station hospitality and ship-service network.",
+      "gameplay": "Stations may offer services; no established reputation ladder asserted.",
+      "sourceIds": [
+        "rest",
+        "seraphim"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "klescher",
+      "name": "Klescher Rehabilitation Facilities",
+      "type": "corporation",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [
+        "Klescher"
+      ],
+      "summary": "Private corrections provider running the Aberdeen prison.",
+      "gameplay": "Prison gameplay is conditional on access; labor and merits are separate from faction reputation.",
+      "sourceIds": [
+        "klescher"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "nine-tails",
+      "name": "Nine Tails",
+      "type": "outlaw",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [
+        "Ninetails"
+      ],
+      "summary": "Piracy group based around Grim HEX; conflicts with Crusader Security.",
+      "gameplay": "May appear as mission opponents; current criminal offers and reputation unverified.",
+      "sourceIds": [
+        "nine",
+        "grim"
+      ],
+      "relationships": [
+        {
+          "factionId": "crusader-security",
+          "relationship": "rival",
+          "confidence": "documented",
+          "sourceIds": [
+            "nine"
+          ],
+          "notes": "Local law enforcement opposition."
+        }
+      ]
+    },
+    {
+      "id": "dusters",
+      "name": "Dusters",
+      "type": "outlaw",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [],
+      "summary": "Mining-related criminal group active around Stanton.",
+      "gameplay": "Documented as mission opponents and criminal contract sources in earlier builds; verify current offers.",
+      "sourceIds": [
+        "dusters"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "citizens-for-prosperity",
+      "name": "Citizens for Prosperity",
+      "type": "militia-civilian",
+      "systems": [
+        "Pyro",
+        "Stanton"
+      ],
+      "aliases": [
+        "CFP",
+        "Citizens for Pyro"
+      ],
+      "summary": "Civilian movement promoting safer routes, settlement and resistance to outlaw violence; formerly Citizens for Pyro.",
+      "gameplay": "Check live mission issuer and regional reputation; earlier contracts documented but exact 5.0 opportunities not verified.",
+      "sourceIds": [
+        "cfp",
+        "pyro"
+      ],
+      "relationships": [
+        {
+          "factionId": "frontier-fighters",
+          "relationship": "historical-opponent",
+          "confidence": "historical",
+          "sourceIds": [
+            "frontier"
+          ],
+          "notes": "Opposed Frontier Fighters during earlier event; do not assume active event or perpetual alliance with other factions."
+        }
+      ]
+    },
+    {
+      "id": "headhunters",
+      "name": "Headhunters",
+      "type": "outlaw",
+      "systems": [
+        "Pyro"
+      ],
+      "aliases": [
+        "The Headhunters"
+      ],
+      "summary": "Criminal network built around piracy, protection payments and smuggling.",
+      "gameplay": "Earlier faction activities include criminal contracts; check current offer/rep and regional access.",
+      "sourceIds": [
+        "hh"
+      ],
+      "relationships": [
+        {
+          "factionId": "frontier-fighters",
+          "relationship": "historical-opponent",
+          "confidence": "historical",
+          "sourceIds": [
+            "frontier"
+          ],
+          "notes": "Opposed Frontier Fighters during earlier event."
+        },
+        {
+          "factionId": "xenothreat",
+          "relationship": "rival",
+          "confidence": "documented",
+          "sourceIds": [
+            "hh"
+          ],
+          "notes": "Dislikes attention caused by XenoThreat activities; not proof of live hostility."
+        }
+      ]
+    },
+    {
+      "id": "rough-ready",
+      "name": "Rough & Ready",
+      "type": "outlaw",
+      "systems": [
+        "Pyro"
+      ],
+      "aliases": [
+        "Rough and Ready"
+      ],
+      "summary": "Station-based gang controlling fuel and protection operations.",
+      "gameplay": "Station contracts documented without reputation gain; confirm current offers.",
+      "sourceIds": [
+        "rr",
+        "pyro"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "xenothreat",
+      "name": "XenoThreat",
+      "type": "outlaw-extremist",
+      "systems": [
+        "Pyro",
+        "Stanton"
+      ],
+      "aliases": [
+        "Xeno Threat",
+        "XT"
+      ],
+      "summary": "Human-supremacist and anti-corporate extremist faction associated with piracy and earlier campaigns.",
+      "gameplay": "Historical and mission opponent; no player reputation ladder asserted. Do not assume old events are active.",
+      "sourceIds": [
+        "xt",
+        "pyro"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "frontier-fighters",
+      "name": "Frontier Fighters",
+      "type": "outlaw-extremist",
+      "systems": [
+        "Stanton",
+        "Pyro"
+      ],
+      "aliases": [
+        "Slicers"
+      ],
+      "summary": "Vigilante faction exposed as the Slicers during earlier events; ongoing strength is uncertain.",
+      "gameplay": "Historical event opponent; no standing event or faction missions asserted.",
+      "sourceIds": [
+        "frontier"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "peoples-alliance",
+      "name": "People's Alliance",
+      "type": "government-independent",
+      "systems": [
+        "Nyx"
+      ],
+      "aliases": [
+        "People’s Alliance",
+        "People's Alliance of Levski"
+      ],
+      "summary": "Independent community emphasizing self-sufficiency and equality outside UEE authority; headquartered on Delamar.",
+      "gameplay": "Levski and service stations are documented. Nyx I remains lawless with local security; check current mission issuers.",
+      "sourceIds": [
+        "pa",
+        "nyx",
+        "qa"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "dead-saints",
+      "name": "Dead Saints",
+      "type": "outlaw-logistics",
+      "systems": [
+        "Stanton",
+        "Pyro",
+        "Nyx"
+      ],
+      "aliases": [],
+      "summary": "Unlawful hauling issuer in interstellar mission data; political objectives and fixed territory unverified.",
+      "gameplay": "Unlawful interstellar hauling introduced in 4.4; verify actual 5.0 contract availability and reputation. Do not invent base or transfer routes.",
+      "sourceIds": [
+        "interstellar"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "covalex-shipping",
+      "name": "Covalex Shipping",
+      "type": "corporation",
+      "systems": [
+        "Stanton",
+        "Pyro",
+        "Nyx"
+      ],
+      "aliases": [
+        "Covalex"
+      ],
+      "summary": "Cargo and distribution company.",
+      "gameplay": "Documented interstellar hauling issuer and Nyx I faction reputation example; use current board offers.",
+      "sourceIds": [
+        "covalex",
+        "interstellar",
+        "nyxGuide"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "red-wind-linehaul",
+      "name": "Red Wind Linehaul",
+      "type": "corporation",
+      "systems": [
+        "Stanton",
+        "Pyro",
+        "Nyx"
+      ],
+      "aliases": [
+        "Red Wind"
+      ],
+      "summary": "Interstellar cargo contractor.",
+      "gameplay": "Listed as 4.4 hauling issuer; confirm current contract and reputation.",
+      "sourceIds": [
+        "interstellar"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "ling-family-hauling",
+      "name": "Ling Family Hauling",
+      "type": "corporation",
+      "systems": [
+        "Stanton",
+        "Pyro",
+        "Nyx"
+      ],
+      "aliases": [
+        "Ling Family"
+      ],
+      "summary": "Hauling contractor known from interstellar cargo contracts.",
+      "gameplay": "Listed as 4.4 hauling issuer; confirm current contract and reputation.",
+      "sourceIds": [
+        "interstellar"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "shubin-interstellar",
+      "name": "Shubin Interstellar",
+      "type": "corporation",
+      "systems": [
+        "Stanton",
+        "Nyx"
+      ],
+      "aliases": [
+        "Shubin"
+      ],
+      "summary": "Mining and resource operations; named mining locations in Stanton.",
+      "gameplay": "Mining at documented sites; do not infer a particular live contract or guild membership from a site name.",
+      "sourceIds": [
+        "mt",
+        "lyria",
+        "daymar",
+        "nyxNames"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "rayari",
+      "name": "Rayari Inc.",
+      "type": "corporation",
+      "systems": [
+        "Stanton"
+      ],
+      "aliases": [
+        "Rayari"
+      ],
+      "summary": "Research operations with named outposts.",
+      "gameplay": "Use current contract or exploration access; no reputation system asserted.",
+      "sourceIds": [
+        "calliope",
+        "clio",
+        "mt",
+        "daymar",
+        "cellin"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "interstellar-transport-guild",
+      "name": "Interstellar Transport Guild",
+      "type": "guild",
+      "systems": [
+        "Nyx"
+      ],
+      "aliases": [
+        "ITG"
+      ],
+      "summary": "Guild grouping transport-related factions at Nyx I hubs.",
+      "gameplay": "5.0 faction and guild reputation jointly constrain offers; regional boards vary.",
+      "sourceIds": [
+        "qa",
+        "nyxGuide"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "united-resource-workers",
+      "name": "United Resource Workers",
+      "type": "guild",
+      "systems": [
+        "Nyx"
+      ],
+      "aliases": [
+        "URW"
+      ],
+      "summary": "Guild associated with resource work.",
+      "gameplay": "5.0 guild reputation; check faction and available board contracts.",
+      "sourceIds": [
+        "qa",
+        "nyxGuide"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "mercenary-guild",
+      "name": "Mercenary Guild",
+      "type": "guild",
+      "systems": [
+        "Nyx"
+      ],
+      "aliases": [],
+      "summary": "Guild associated with security/combat work.",
+      "gameplay": "5.0 guild reputation; available missions depend on regional board and faction rank.",
+      "sourceIds": [
+        "qa",
+        "nyxGuide"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "first-legion",
+      "name": "First Legion",
+      "type": "hostile-faction",
+      "systems": [
+        "Nyx"
+      ],
+      "aliases": [],
+      "summary": "Group seeking revival of the Dynasty's past; mentioned in the Nyx I official guide.",
+      "gameplay": "Possible opponent in Nyx I guild contracts; exact locations and standing offers unknown.",
+      "sourceIds": [
+        "nyxGuide"
+      ],
+      "relationships": []
+    }
+  ]
+}

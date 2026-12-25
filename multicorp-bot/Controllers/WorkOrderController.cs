@@ -28,7 +28,7 @@ namespace multicorp_bot.Controllers
             return MultiBotDb.WorkOrderTypes.AsQueryable().Where(x => x.Name == modName).FirstOrDefault().XpModifier;
         }
 
-        public async void AcceptWorkOrder(DiscordUser dcMem, DiscordGuild dcGuild, DiscordChannel channel, string workOrderId)
+        public async Task AcceptWorkOrder(DiscordUser dcMem, DiscordGuild dcGuild, DiscordChannel channel, string workOrderId)
         {
             try
             {
@@ -307,7 +307,7 @@ namespace multicorp_bot.Controllers
                     {
                         new FactionController().AddFactionFavor(order.OrgId, order.FactionId.GetValueOrDefault());
                     }
-                    await ctx.RespondAsync($"Great job you have completed the Work Order {type}");
+                    await ctx.RespondAsync($"Great job you have completed the Work Order: {order}");
                     CalcXpForCompletion(order);     
                 }
 
